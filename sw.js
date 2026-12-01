@@ -1,5 +1,5 @@
 // Verhoog dit nummer bij elke nieuwe module, dan halen de telefoons de nieuwe versie op.
-const VERSION = 'veldschool-v2';
+const VERSION = 'veldschool-v3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

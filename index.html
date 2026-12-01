@@ -151,6 +151,20 @@ nav.bar[hidden]{display:none}
 .bars-l{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;font-family:var(--mono);font-size:11px;text-align:center;color:var(--muted);margin-bottom:14px}
 .bars-l b{color:var(--tape);font-weight:500}
 .out .bars{height:90px}
+.grad{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 6px}
+.grad div{border-radius:6px;padding:10px 8px;font-size:12.5px;line-height:1.3;background:var(--spruce-soft);color:var(--ink)}
+.grad div b{display:block;font-family:var(--display);font-weight:500;font-size:14.5px;margin-bottom:3px}
+.grad div.here{box-shadow:inset 0 -4px 0 var(--tape)}
+.layers{display:grid;gap:4px;margin:8px 0 14px}
+.layers div{display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:var(--spruce-soft);border-radius:6px;padding:9px 12px;font-size:15px}
+.layers div b{font-family:var(--display);font-weight:500}
+.layers div span{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right}
+.key .kq{font-family:var(--display);font-size:20px;line-height:1.3;font-weight:500;margin-bottom:12px}
+.key .kb{display:flex;gap:8px;flex-wrap:wrap}
+.key .kb button{font:inherit;font-weight:600;border-radius:10px;padding:11px 18px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.key .kb button.y{border-color:var(--spruce)}
+.key .trail{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.key .fam{font-family:var(--display);font-size:24px;font-weight:700;color:var(--tape);margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -165,9 +179,9 @@ nav.bar[hidden]{display:none}
     <div class="mods">
       <button type="button" class="mod" data-open="m1" data-time="15 min"><span class="m">Module 1</span><span class="t">Inleiding natuurbeheer</span><span class="p"></span></button>
       <button type="button" class="mod" data-open="mp" data-time="15 min · op je eigen data"><span class="m">Module P</span><span class="t">Paddenstoelen als getuigen</span><span class="p"></span></button>
-      <div class="mod later"><span class="m">Module 2 · volgt</span><span class="t">Grasland</span></div>
-      <div class="mod later"><span class="m">Module 3 · volgt</span><span class="t">Bos</span></div>
-      <div class="mod later"><span class="m">Module 4 · volgt</span><span class="t">Plantenkennis</span></div>
+      <button type="button" class="mod" data-open="m2" data-time="15 min"><span class="m">Module 2</span><span class="t">Grasland</span><span class="p"></span></button>
+      <button type="button" class="mod" data-open="m3" data-time="15 min"><span class="m">Module 3</span><span class="t">Bos</span><span class="p"></span></button>
+      <button type="button" class="mod" data-open="m4" data-time="15 min · winterproof"><span class="m">Module 4</span><span class="t">Plantenkennis</span><span class="p"></span></button>
     </div>
     <p class="muted small">Je voortgang wordt op dit toestel bewaard.</p>
   </main>
@@ -329,6 +343,451 @@ nav.bar[hidden]{display:none}
       <p class="muted small">Hier komt geen antwoord onder. Neem de vraag mee naar buiten.</p>
     </div>
     <footer><p class="muted small">Proefmodule op basis van algemene ecologie en beheerprincipes. De officiële leerstof en soortenlijst vind je bij <a href="https://www.inverde.be/opleidingen/natuurmanagement-basis-zelfstudie">Inverde</a>, verdieping op <a href="https://www.ecopedia.be">Ecopedia</a>.</p></footer>
+  </section>
+  </div>
+
+  <div class="module" id="m2" data-label="Module 2">
+  <section class="step">
+    <p class="kicker">Module 2 · Grasland</p>
+    <h1>Grasland: de enige natuur die je met een maaier maakt.</h1>
+    <p class="lead">Jullie perceel staat op pauze in de graslandfase. Deze module gaat over wat je met die pauze doet: welk grasland, hoe je het mager krijgt, en wanneer de maaier buiten mag.</p>
+    <div class="card">
+      <p><strong>Wat je meeneemt uit module 1</strong></p>
+      <ul>
+        <li>Een beheerder heeft drie knoppen: voedsel, water en verstoring.</li>
+        <li>Maaien en afvoeren is de enige ingreep die de voedselknop omlaag draait.</li>
+        <li>Zonder streefbeeld bestaat er geen goed of slecht beheer.</li>
+      </ul>
+    </div>
+    <p class="muted small">Zoals module 1 volgt dit de thema's van Natuurmanagement – basis, maar het is geen cursustekst van Inverde.</p>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 2 · Vier graslanden</p>
+    <h2>Gras is niet één ding</h2>
+    <details class="think">
+      <summary>Een weide en een hooiland. Wat is het verschil, behalve de koe?</summary>
+      <div class="in">
+        <p>Het verschil ís de koe. Een weide wordt begraasd, een hooiland gemaaid. Een maaier knipt alles in één keer op dezelfde hoogte. Een dier kiest, trapt en mest. Dat geeft telkens andere planten een kans.</p>
+        <p>Daarnaast verschillen graslanden vooral in hoe voedselrijk de bodem is.</p>
+      </div>
+    </details>
+    <div class="grad" role="img" aria-label="Vier graslandtypes van rijk naar schraal. Jullie perceel staat aan het rijke eind.">
+      <div class="here"><b>Raaigrasweide</b>Bemest. Een handvol soorten.</div>
+      <div><b>Kamgrasweide</b>Matig rijk, begraasd. Madeliefje, klaver.</div>
+      <div><b>Glanshaverhooiland</b>Gemaaid. Margriet, knoopkruid.</div>
+      <div><b>Kalkgrasland</b>Schraal. Dertig soorten of meer per m².</div>
+    </div>
+    <div class="arrow"><span>← rijk</span><span>schraal →</span></div>
+    <p>Dat zijn geen losse vakjes maar haltes op één lijn. Je schuift erover door aan de voedselknop te draaien, en dat gaat in de ene richting veel sneller dan in de andere. Eén bemesting duwt je jaren terug. Verschralen kost je er tientallen.</p>
+    <div class="card bridge">
+      <span class="tag">Brug · de mengtafel</span>
+      <p>Links staat het volume open en hoor je vooral bas. Rechts staat alles zachter en hoor je ineens dertig stemmen. Wie volume wil, mest. Wie stemmen wil, wacht.</p>
+    </div>
+    <div class="card plot">
+      <span class="tag">Op jullie perceel</span>
+      <p>Een oude paardenweide zit ergens tussen raaigras- en kamgrasweide. Het kalkgrasland (6210) in je wandelgebied is het andere uiteinde van dezelfde lijn, op dezelfde kalk. Een haalbaar streefbeeld voor de eerste tien jaar is <strong>glanshaverhooiland</strong>: bloemrijk, realistisch, en een opstap naar meer.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 3 · Verschralen van dichtbij</p>
+    <h2>Stikstof vertrekt vanzelf. Fosfor moet je dragen.</h2>
+    <details class="think">
+      <summary>Je stopt vandaag met elke vorm van mest. Welke voedingsstof is er het eerst uit?</summary>
+      <div class="in">
+        <p>Stikstof. Die spoelt uit met regenwater en ontsnapt deels naar de lucht. Na een paar jaar zie je dat al.</p>
+        <p>Fosfor kleeft stevig aan bodemdeeltjes en gaat er bijna alleen uit via het maaisel dat je wegdraagt. Elk jaar een klein beetje, van een voorraad die over jaren is opgebouwd.</p>
+      </div>
+    </details>
+    <p>Daarom is fosfor meestal de rem op verschralen. Hoeveel er in je bodem zit, bepaalt of je over acht jaar bloemen ziet of over dertig.</p>
+    <p>Twee dingen helpen:</p>
+    <ul>
+      <li><strong>In de beginjaren twee keer per jaar maaien.</strong> Jong gras zit het volst met voedsel, dus elke vroege maaibeurt neemt meer mee.</li>
+      <li><strong>Het maaisel echt van het perceel halen.</strong> Een hoop in de hoek is een brandnetelveld in wording.</li>
+    </ul>
+    <div class="card bridge">
+      <span class="tag">Brug · abonnement en lening</span>
+      <p>Stikstof is een abonnement: je zegt het op en na een tijd stopt het. Fosfor is een lening. Je lost af met elke baal hooi, en de rente heet geduld.</p>
+    </div>
+    <div class="card plot">
+      <span class="tag">Op jullie perceel</span>
+      <p>Laat een bodemstaal analyseren, met fosfor erbij, voor je het streefbeeld vastlegt. Het kost weinig en vertelt je of je over een decennium of over een generatie spreekt. De ondiepe rots helpt waarschijnlijk mee: met steen vanaf een halve meter is er minder bodem om leeg te maken.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 4 · De maaikalender</p>
+    <h2>Kies een maaimoment. Kijk wie meedoet.</h2>
+    <p class="muted">Vijf scenario's voor de 900 m² onder de hoogstammen, telkens met afvoer van het maaisel. Probeer ze allemaal.</p>
+    <div class="opts" id="gopts">
+      <button type="button" data-k="gazon" aria-pressed="false">Vanaf mei om de twee weken, zoals een gazon</button>
+      <button type="button" data-k="juni" aria-pressed="false">Eén keer, half juni</button>
+      <button type="button" data-k="juli" aria-pressed="false">Eén keer, eind juli</button>
+      <button type="button" data-k="twee" aria-pressed="false">Twee keer: half juni en september</button>
+      <button type="button" data-k="okt" aria-pressed="false">Eén keer, in oktober</button>
+    </div>
+    <div class="card out" id="gout" aria-live="polite"><p class="muted">Tik een keuze aan.</p></div>
+    <details class="think">
+      <summary>Waarom maken net de eenjarige planten het verschil tussen juni en juli?</summary>
+      <div class="in">
+        <p>Een eenjarige plant leeft één seizoen en overleeft alleen als zaad. Kleine ratelaar moet dus elk jaar zaad zetten voor de maaier komt.</p>
+        <p>Een vaste plant zoals knoopkruid overleeft een vroege maaibeurt in zijn wortels. Eén keer te vroeg maaien kost een vaste plant één bloei, maar een eenjarige de hele populatie op die plek.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 5 · Hoe je maait</p>
+    <h2>Je maait niet alleen gras</h2>
+    <details class="think">
+      <summary>Je maait het hele perceel op één ochtend kort, met een klepelmaaier. Wie heeft daar het meest last van?</summary>
+      <div class="in"><p>Alles wat in het gras woont en niet snel genoeg weg kan: sprinkhanen, rupsen, spinnen, kikkers, egels. Een klepelmaaier slaat ze bovendien fijn. Wie het overleeft, staat 's middags op een kale vlakte zonder schuilplaats.</p></div>
+    </details>
+    <h3>Gefaseerd maaien</h3>
+    <p>Laat bij elke beurt 10 tot 20 procent staan, telkens op een andere plek. Dat stuk is een vluchtplek voor de bewoners en een zaadvoorraad voor de planten. Het jaar erop maai je het mee en laat je een ander stuk staan.</p>
+    <h3>Het gereedschap</h3>
+    <ul>
+      <li><strong>Zeis:</strong> stil en zacht voor dieren. Op 900 m² haalbaar voor wie het leert, en een uitstekend excuus om niet te sporten.</li>
+      <li><strong>Balkmaaier:</strong> knipt als een schaar en laat veel dieren leven. De logische keuze voor jullie oppervlakte.</li>
+      <li><strong>Klepelmaaier:</strong> hakt alles fijn. Snel, maar voor de fauna het slechtste, en het fijne maaisel is lastig af te voeren.</li>
+    </ul>
+    <h3>Hooien</h3>
+    <p>Laat het maaisel één tot drie droge dagen liggen en keer het. Zaden vallen eruit, dieren kruipen weg. Daarna harken en afvoeren.</p>
+    <div class="card bridge">
+      <span class="tag">Brug · sluitingstijd</span>
+      <p>Gefaseerd maaien is de zaal om vier uur niet in één keer leegvegen. Je laat in één hoek het licht aan, zodat wie nog niet weg kan, weet waar naartoe.</p>
+    </div>
+    <div class="card plot">
+      <span class="tag">Op jullie perceel</span>
+      <p>Maai van binnen naar buiten of van de ene kant naar de andere, zodat dieren naar het blijvende stuk kunnen vluchten. Rond de hoogstammen maai je met de hand. Een bosmaaier met draad tegen een jonge stam is een klassieke boomdoder.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 6 · De rand</p>
+    <h2>Het rijkste stuk grasland is geen grasland</h2>
+    <details class="think">
+      <summary>Grasland, haag. Waar zit het meeste leven?</summary>
+      <div class="in"><p>In de strook ertussen. Waar grasland overgaat in struweel, groeien bloemen van grasland én bosrand, in zon én halfschaduw, met de insecten die beide nodig hebben. Een haag waar tot tegen de voet gemaaid wordt, mist die strook helemaal.</p></div>
+    </details>
+    <p>Ecologen noemen de opbouw een <strong>mantel-zoomvegetatie</strong>: bomen, dan struiken (de mantel), dan een strook halfhoge kruiden (de zoom), dan pas grasland. Elke laag is een eigen leefgebied.</p>
+    <p>Een zoom beheer je anders dan het grasland: om de één à twee jaar maaien, laat in het seizoen, en telkens maar de helft. Zo blijft er altijd een stuk overjarig staan, met holle stengels waarin insecten overwinteren.</p>
+    <div class="card bridge">
+      <span class="tag">Brug · de coulissen</span>
+      <p>Het grasland is het podium, de haag is de achterwand. In de coulissen, waar niemand kijkt, gebeurt het meeste.</p>
+    </div>
+    <div class="card plot">
+      <span class="tag">Op jullie perceel</span>
+      <p>Geef de nieuwe haag aan de graslandkant een zoom van één à twee meter. Je verliest wat hooiland en wint de rijkste strook van het perceel. Het beheer bestaat er vooral uit dat je er niet aankomt.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 7 · Zes soorten</p>
+    <h2>Wie staat er, en wat zegt dat?</h2>
+    <p>Dezelfde oefening als in module 1. Zeg eerst de Franse naam hardop, tik dan. De kaarten lopen van rijk naar schraal.</p>
+    <div class="spp" id="gspp"></div>
+    <p class="muted small">Kleine ratelaar wordt soms bewust ingezaaid om verschralen te versnellen. Gebruik dan zaad van een grasland in de buurt, niet uit een zakje van ver.</p>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 8 · Vijf vragen</p>
+    <h2>Even nagaan wat is blijven hangen</h2>
+    <div id="gquiz"></div>
+    <p class="score" id="gscore"></p>
+    <h3>Veldopdracht voor het volgende bezoek</h3>
+    <div class="chk">
+      <label><input type="checkbox" id="g1"><span>Zoek de molshopen. Welke kleur heeft de aarde, en zitten er steentjes in? Een mol maakt gratis een bodemprofiel.</span></label>
+      <label><input type="checkbox" id="g2"><span>Kijk na een regenbui waar het water blijft staan en zet die plekken op een schets. Ze krijgen later een eigen streefbeeld.</span></label>
+      <label><input type="checkbox" id="g3"><span>Kies de strook langs de haag die zoom wordt, en het stuk dat je volgend jaar bij de eerste maaibeurt laat staan. Zet er een paaltje.</span></label>
+    </div>
+    <h3>De vraag die open blijft</h3>
+    <div class="card">
+      <p class="open-q">Als verschralen twintig jaar duurt, voor wie maai je dan?</p>
+      <p class="muted small">Ook hier geen antwoord. Wel een hooivork.</p>
+    </div>
+    <footer><p class="muted small">Proefmodule op basis van algemene ecologie en beheerprincipes. De officiële leerstof en soortenlijst vind je bij <a href="https://www.inverde.be/opleidingen/natuurmanagement-basis-zelfstudie">Inverde</a>, verdieping op <a href="https://www.ecopedia.be">Ecopedia</a>.</p></footer>
+  </section>
+  </div>
+
+  <div class="module" id="m3" data-label="Module 3">
+  <section class="step">
+    <p class="kicker">Module 3 · Bos</p>
+    <h1>Een bos is geen verzameling bomen. Het is een gebouw met verdiepingen.</h1>
+    <p class="lead">Jullie perceel is grasland, maar je wandelgebied rond Burnot is bos, en de haag en de eik zijn al een stukje bos op het perceel. Deze module leert je dat stuk lezen.</p>
+    <div class="card">
+      <p><strong>Wat je meeneemt uit de vorige modules</strong></p>
+      <ul>
+        <li>Bos is het eindstation van de successie. Zonder ingreep komt het er toch.</li>
+        <li>Je paddenstoelen verraden al dat de beuk het bos rond Burnot domineert, en dat er dood hout is.</li>
+        <li>De rand tussen open en gesloten, de zoom, is vaak het rijkste stuk.</li>
+      </ul>
+    </div>
+    <p class="muted small">Volgt de thema's van Natuurmanagement – basis, maar is geen cursustekst van Inverde. Getallen met "richtwaarde" of "schatting" erbij zijn ordes van grootte, geen meetresultaten.</p>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 2 · De verdiepingen</p>
+    <h2>Wie woont op welke verdieping?</h2>
+    <details class="think">
+      <summary>Waarom bloeit de bosanemoon al in maart, en niet in juni?</summary>
+      <div class="in"><p>Omdat er in juni geen licht meer op de bosbodem valt. Een beukenbos in blad laat maar een paar procent van het daglicht door (schatting). De voorjaarsbloeiers doen hun hele jaar in de paar weken voor de bomen uitlopen, en trekken zich dan terug in de grond.</p></div>
+    </details>
+    <div class="layers" role="img" aria-label="De lagen van een bos, van boven naar onder.">
+      <div><b>Boomlaag</b><span>beuk, eik, esdoorn</span></div>
+      <div><b>Struiklaag</b><span>hazelaar, meidoorn, vlier</span></div>
+      <div><b>Kruidlaag</b><span>anemoon, daslook, varens</span></div>
+      <div><b>Moslaag</b><span>mossen, kiemplanten</span></div>
+      <div><b>Strooisel en bodem</b><span>zwamvlok, wormen</span></div>
+    </div>
+    <p>Hoe meer verdiepingen bewoond zijn, hoe meer soorten een bos huisvest. Een donker productiebos van één soort en één leeftijd is een kantoortoren waar alleen de bovenste verdieping verhuurd is.</p>
+    <div class="card bridge">
+      <span class="tag">Brug · de mix, nog eens</span>
+      <p>De boomlaag is de bas: ze bepaalt hoeveel ruimte de rest krijgt. Laat je de bas tijdelijk wegvallen door een open plek, dan hoor je ineens het hele arrangement.</p>
+    </div>
+    <div class="card plot">
+      <span class="tag">Op jullie perceel</span>
+      <p>De haag met haagbeuk en hazelaar is een struiklaag zonder bos erboven. Met een zoom ervoor (module 2) en de eik erbij heb je op één rand al drie verdiepingen. Dat is meer bos dan menig bos.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 3 · De bossen rond Burnot</p>
+    <h2>Zelfde beuk, andere vloer</h2>
+    <details class="think">
+      <summary>Aan twee kanten van een vallei staat beukenbos, maar de planten eronder verschillen helemaal. Hoe kan dat?</summary>
+      <div class="in"><p>De bodem. In de Condroz wisselen kalkstreken en zandsteenruggen elkaar af. Op kalk krijg je een rijke, kruidige vloer. Op zure zandsteen of schiefer een arme vloer met bosbes, varens en mos. De boom is dezelfde, de kelder niet.</p></div>
+    </details>
+    <p>Je kent de drie bostypes al uit je eigen habitatkaart (module P):</p>
+    <ul>
+      <li><strong>9130 · beukenbos op rijkere bodem.</strong> Het grootste in je gebied. In het voorjaar een tapijt van anemoon, daslook en gele dovenetel.</li>
+      <li><strong>9180 · hellingbos met esdoorn, es en linde.</strong> Op steile, stenige hellingen waar de grond blijft schuiven. De beuk houdt het daar niet, de esdoorn wel.</li>
+      <li><strong>9110 · beukenbos op zure bodem.</strong> Klein in je gebied. Een sobere vloer, vaak alleen strooisel en wat mos.</li>
+    </ul>
+    <div class="card bridge">
+      <span class="tag">Brug · zelfde merk, andere markt</span>
+      <p>Eén merk, drie markten. De beuk is overal de hoofdrolspeler, maar de bodem is het publiek, en dat bepaalt welke bijrollen werken.</p>
+    </div>
+    <div class="card plot">
+      <span class="tag">Wat dat voor jullie betekent</span>
+      <p>Jullie perceel ligt op kalk. Zou je het honderd jaar laten liggen, dan groeit er wellicht iets in de richting van 9130. Die bossen in je wandelgebied zijn dus het einde van de cassette, op jullie eigen bodem.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 4 · Proef in het bos</p>
+    <h2>Kies een beheer voor één hectare hellingbos. Kijk na dertig jaar.</h2>
+    <p class="muted">Termijnen en effecten zijn richtwaarden. Probeer ze allemaal.</p>
+    <div class="opts" id="bopts">
+      <button type="button" data-k="niets" aria-pressed="false">Niets doen</button>
+      <button type="button" data-k="hakhout" aria-pressed="false">Hakhout: om de 15 tot 20 jaar alles afzetten</button>
+      <button type="button" data-k="middel" aria-pressed="false">Middelhout: hakhout, maar een paar eiken blijven staan</button>
+      <button type="button" data-k="hoog" aria-pressed="false">Hooghout: om de paar jaar uitdunnen voor mooie stammen</button>
+      <button type="button" data-k="spar" aria-pressed="false">Kaalkap en fijnspar planten</button>
+    </div>
+    <div class="card out" id="bout" aria-live="polite"><p class="muted">Tik een keuze aan.</p></div>
+    <details class="think">
+      <summary>Hakhout klinkt als vernieling. Waarom pleiten natuurbeheerders er soms voor?</summary>
+      <div class="in"><p>Omdat het eeuwenlang de normale toestand was, en een hele reeks soorten zich daaraan heeft aangepast. Na elke kap volgt een paar jaar volle zon op de bosbodem: een explosie van bloemen en vlinders. Hakhout is in het bos wat maaien is in grasland: een verstoring met een ritme.</p></div>
+    </details>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 5 · Dood hout</p>
+    <h2>Een dode boom heeft meer bewoners dan een levende</h2>
+    <details class="think">
+      <summary>Een omgewaaide beuk ligt over het pad. Opruimen of laten liggen?</summary>
+      <div class="in"><p>Van het pad halen, en dan laten liggen. Een veelgeciteerde schatting is dat een op vijf tot een op vier bossoorten in Europa afhangt van dood of stervend hout: kevers, zwammen, spechten, vleermuizen, mossen. Je porseleinzwam en beukwortelzwam uit module P zijn er twee van.</p></div>
+    </details>
+    <p>Beheerders onderscheiden:</p>
+    <ul>
+      <li><strong>Staand dood hout:</strong> zonnig en droog. Spechten, holenbroeders, zonminnende kevers.</li>
+      <li><strong>Liggend dood hout:</strong> vochtig en schaduwrijk. Zwammen, slakken, salamanders.</li>
+      <li><strong>Habitatbomen:</strong> levende bomen met holtes, rotte plekken, losse schors of uitvloeiend sap. Ze zijn deels al dood en blijven decennia leven.</li>
+    </ul>
+    <div class="card bridge">
+      <span class="tag">Brug · de tweedehandsplatenzaak</span>
+      <p>Een levende boom is een release in de winkel. Dood hout is de tweedehandsbak: daar komt een heel ander publiek op af, en het blijft decennia draaien.</p>
+    </div>
+    <div class="card plot">
+      <span class="tag">Op jullie perceel</span>
+      <p>Jullie eik met slijmuitvloei is een habitatboom in wording. Het gistende sap trekt wespen, hoornaars, vliegen en vlinders zoals de atalanta aan. Zolang de boom geen gevaar is voor mensen of de toekomstige woning, is hij geen probleem maar een bezienswaardigheid. Fotografeer de plek elk seizoen vanaf hetzelfde punt: dat is monitoring.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 6 · Oud bos en nieuwkomers</p>
+    <h2>Een bos van tweehonderd jaar is geen ouder bos van twintig</h2>
+    <details class="think">
+      <summary>Je plant vandaag een bos aan naast een eeuwenoud bos. Wanneer staat de bosanemoon ook bij jou?</summary>
+      <div class="in"><p>Misschien nooit binnen je leven. Bosanemoon verspreidt zich vooral via wortelstokken, soms nog geen meter per jaar (orde van grootte). Zulke soorten heten <strong>oud-bosplanten</strong>. Waar ze massaal staan, was het waarschijnlijk al heel lang bos.</p></div>
+    </details>
+    <p>Daarom kijken beheerders naar oude kaarten. Voor jullie streek is dat de <strong>Ferrariskaart</strong> uit de jaren 1770, die je op WalOnMap kan bekijken. Stond er toen al bos, dan is het een historisch bos, en dat is onvervangbaar, ook als de bomen jong zijn.</p>
+    <h3>Nieuwkomers</h3>
+    <ul>
+      <li><strong>Fijnspar:</strong> in de Ardennen op grote schaal aangeplant. Donker, verzurend strooisel, weinig ondergroei. De voorbije jaren zwaar getroffen door droogte en schorskevers.</li>
+      <li><strong>Amerikaanse vogelkers:</strong> ontsnapte struik die de struiklaag kan dichtzetten.</li>
+      <li><strong>Japanse duizendknoop:</strong> vooral langs wegen en water. Groeit door bijna alles heen, ook door een slordig gelegde fundering.</li>
+    </ul>
+    <div class="card plot">
+      <span class="tag">Op jullie perceel</span>
+      <p>Kijk bij de werf goed uit voor duizendknoop in aangevoerde grond. Eén wortelstukje in een vrachtje teelaarde kan een probleem voor jaren worden.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 7 · Zes soorten</p>
+    <h2>Wie vertelt je hoe oud en hoe rijk het bos is?</h2>
+    <p>Zeg eerst de Franse naam hardop, tik dan. De eerste vier zie je pas in het voorjaar terug, de laatste twee ook nu.</p>
+    <div class="spp" id="bspp"></div>
+    <p class="muted small">Daslook is eetbaar, maar wordt elk jaar verwisseld met giftige soorten zoals lelietje-van-dalen. Deze module gaat over lezen, niet over plukken.</p>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 8 · Vijf vragen</p>
+    <h2>Even nagaan wat is blijven hangen</h2>
+    <div id="bquiz"></div>
+    <p class="score" id="bscore"></p>
+    <h3>Veldopdracht voor het volgende bezoek</h3>
+    <div class="chk">
+      <label><input type="checkbox" id="b1"><span>Fotografeer de slijmuitvloei van de eik vanaf een vast punt. Noteer het punt, zodat je volgend seizoen exact dezelfde foto kan nemen.</span></label>
+      <label><input type="checkbox" id="b2"><span>Zoek op WalOnMap de Ferrariskaart op. Stond er rond 1775 bos op jullie perceel, en in de Burnotvallei?</span></label>
+      <label><input type="checkbox" id="b3"><span>Tel op een vast stuk van je Burnotroute hoeveel stukken dood hout dikker dan je arm je ziet. Noteer staand en liggend apart.</span></label>
+    </div>
+    <h3>De vraag die open blijft</h3>
+    <div class="card">
+      <p class="open-q">Wanneer is een boom die sterft een verlies?</p>
+      <p class="muted small">Geen antwoord. Wel een boom die ondertussen gewoon verder sterft.</p>
+    </div>
+    <footer><p class="muted small">Proefmodule op basis van algemene ecologie en bosbeheerprincipes. Habitatcodes uit je eigen Burnot Boswijzer. Officiële leerstof bij <a href="https://www.inverde.be/opleidingen/natuurmanagement-basis-zelfstudie">Inverde</a>, verdieping op <a href="https://www.ecopedia.be">Ecopedia</a>.</p></footer>
+  </section>
+  </div>
+
+  <div class="module" id="m4" data-label="Module 4">
+  <section class="step">
+    <p class="kicker">Module 4 · Plantenkennis</p>
+    <h1>Een naam is een kapstok. Zonder kapstok ligt alles op de grond.</h1>
+    <p class="lead">In de vorige modules waren planten getuigen. Hier leer je hoe je een getuige identificeert: niet door honderd namen te stampen, maar door te kijken zoals een determineertabel kijkt.</p>
+    <div class="card">
+      <p><strong>Zo pak je het aan</strong></p>
+      <ul>
+        <li>Eerst de familie, dan pas de soort. Families herken je aan bouw, niet aan kleur.</li>
+        <li>Een app is een tweede mening, geen eerste.</li>
+        <li>Het is december, dus deze module eindigt bij wat je nu kan zien: winterknoppen.</li>
+      </ul>
+    </div>
+    <p class="muted small">Volgt de thema's van Natuurmanagement – basis, maar is geen cursustekst van Inverde.</p>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 2 · Waarom namen</p>
+    <h2>Hoeveel soorten paardenbloem zijn er?</h2>
+    <details class="think">
+      <summary>Paardenbloem: één soort of veel?</summary>
+      <div class="in"><p>Honderden, als je het aan een specialist vraagt. Paardenbloemen planten zich grotendeels voort zonder bestuiving, waardoor er talloze zogenaamde microsoorten zijn ontstaan. Voor de rest van de wereld is het gewoon "paardenbloem", en dat is ook goed. Weten welk niveau van precisie je nodig hebt, is de helft van plantenkennis.</p></div>
+    </details>
+    <p>Elke soort heeft één wetenschappelijke naam van twee woorden: het geslacht en de soort. <em>Quercus robur</em> is zomereik, in Rivière, in Antwerpen en in Uppsala. De Nederlandse naam kan per streek verschillen, de Franse ook. De Latijnse niet.</p>
+    <p>Het examen vraagt Nederlandse namen. Het Latijn is je reservesleutel, het Frans is voor de buren en de kweker.</p>
+    <div class="card bridge">
+      <span class="tag">Brug · bestandsnamen</span>
+      <p>De Nederlandse naam is "final_v3_echt.indd". De Latijnse naam is het pad op de server. Iedereen gebruikt de eerste, maar je vindt het bestand terug met de tweede.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 3 · Hoe een plant gebouwd is</p>
+    <h2>Kijk eerst naar de constructie, dan pas naar de kleur</h2>
+    <details class="think">
+      <summary>Twee planten met precies dezelfde paarse bloem. Familie of niet?</summary>
+      <div class="in"><p>Daar zegt de kleur bijna niets over. Kleur is de verpakking. Families herken je aan de bouw: hoe de bladeren aan de stengel staan, hoe de stengel in doorsnede is, uit hoeveel delen de bloem bestaat.</p></div>
+    </details>
+    <h3>Bladstand</h3>
+    <ul>
+      <li><strong>Verspreid:</strong> één blad per knoop, in een spiraal. Beuk, eik, hazelaar.</li>
+      <li><strong>Tegenoverstaand:</strong> twee bladeren per knoop, recht tegenover elkaar. Es, esdoorn, vlier, dovenetel.</li>
+      <li><strong>Kransstandig:</strong> drie of meer per knoop. Kleefkruid, lievevrouwebedstro.</li>
+    </ul>
+    <h3>Stengel</h3>
+    <p>Rond, vierkant, driekantig, hol of gevuld. Rol hem tussen duim en wijsvinger: je vingers voelen het verschil eerder dan je ogen.</p>
+    <h3>Bloem</h3>
+    <p>Tel de kroonbladen. Kijk of ze los zijn of vergroeid, en of de bloem symmetrisch is zoals een ster of zoals een gezicht.</p>
+    <div class="card bridge">
+      <span class="tag">Brug · typografie</span>
+      <p>Een lettertype herken je aan de constructie: schreven, contrast, de vorm van de g. Niet aan de kleur waarin het gezet is. Plantenfamilies zijn lettertypefamilies: een vierkante stengel is een schreef.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 4 · Zes families</p>
+    <h2>Met zes families herken je een groot deel van wat in een grasland staat</h2>
+    <ul>
+      <li><strong>Grassen:</strong> ronde, holle stengel met knopen. Glanshaver, raaigras, kamgras.</li>
+      <li><strong>Lipbloemen:</strong> vierkante stengel, bladeren tegenover elkaar, bloem met een lip. Vaak geurig. Dovenetel, tijm, munt.</li>
+      <li><strong>Schermbloemen:</strong> bloempjes in schermen, stelen uit één punt. Fluitenkruid, berenklauw.</li>
+      <li><strong>Composieten:</strong> wat één bloem lijkt, is een hoofdje vol mini-bloemetjes. Margriet, knoopkruid, paardenbloem.</li>
+      <li><strong>Vlinderbloemen:</strong> bloem met een vlag, twee zwaarden en een kiel. Klaver, wikke, rolklaver.</li>
+      <li><strong>Kruisbloemen:</strong> vier kroonbladen in een kruis. Pinksterbloem, look-zonder-look.</li>
+    </ul>
+    <details class="think">
+      <summary>Waarom is de vlinderbloemenfamilie belangrijk als je wil verschralen?</summary>
+      <div class="in"><p>Vlinderbloemen leven samen met bacteriën in knolletjes aan hun wortels die stikstof uit de lucht binden. Ze bemesten zichzelf. Veel klaver in een grasland betekent dus vaak: weinig stikstof in de bodem, maar wel genoeg fosfor. Een vroege getuige dat het verschralen werkt, en meteen een waarschuwing dat de fosforlening nog loopt.</p></div>
+    </details>
+    <p class="muted small">Ezelsbruggetje voor de grasachtigen: zeggen hebben kanten, russen zijn rond, grassen hebben knopen tot op de grond.</p>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 5 · Proef met een sleutel</p>
+    <h2>Determineren is ja of nee zeggen, een paar keer na elkaar</h2>
+    <p class="muted">Neem in gedachten een plant die je kent, of eentje uit je laatste foto's. Beantwoord de vragen. Dit is een mini-sleutel die alleen tot op familie gaat.</p>
+    <div class="card key" id="key" aria-live="polite"></div>
+    <details class="think">
+      <summary>Waarom stelt een sleutel altijd twee tegengestelde opties, en nooit een open vraag?</summary>
+      <div class="in"><p>Omdat een open vraag je eigen verwachting laat meespelen. Ja of nee dwingt je om echt te kijken. Een echte flora zoals de Heukels of de Nouvelle Flore de la Belgique werkt precies zo, alleen met een paar honderd vragen meer.</p></div>
+    </details>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 6 · Planten als meetlat</p>
+    <h2>Van naam naar meting</h2>
+    <details class="think">
+      <summary>Je kent de namen van twintig planten op je vierkante meter. Wat kan je daar als beheerder mee?</summary>
+      <div class="in"><p>Rekenen. Ecologen gaven elke plant cijfers voor wat ze verdraagt: licht, vocht, zuurgraad en stikstof. Dat zijn de <strong>indicatorwaarden van Ellenberg</strong>, telkens op een schaal tot 9. Middel je die over alles wat op je meter staat, dan krijg je een cijfer voor je bodem zonder één staal te nemen.</p></div>
+    </details>
+    <p>Brandnetel scoort bijna het maximum op stikstof, kleine pimpernel laag. Zakt het gemiddelde stikstofcijfer op je vaste meter over de jaren, dan werkt het verschralen. Zo wordt je nulmeting uit module 1 een echte reeks.</p>
+    <h3>En de apps?</h3>
+    <p>PlantNet, ObsIdentify en co. zijn verrassend goed, zeker bij bloeiende planten. Gebruik ze als tweede mening: kies eerst zelf een familie, kijk dan wat de app zegt. Waar jullie het oneens zijn, valt het meest te leren.</p>
+    <div class="card bridge">
+      <span class="tag">Brug · de pretest</span>
+      <p>Eén plant is een mening. Twintig planten met een indicatorwaarde zijn een panel. Je vraagt de bodem niet wat hij vindt, je kijkt wie er komt opdagen.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 7 · Winterknoppen</p>
+    <h2>In december herken je bomen aan hun knoppen</h2>
+    <p>Zes bomen en struiken uit de haag, de boomgaard en het bos rond Burnot. Zeg eerst de Franse naam hardop, tik dan.</p>
+    <div class="spp" id="wspp"></div>
+    <p class="muted small">Eerste vraag bij elke twijg: staan de knoppen verspreid of tegenover elkaar? Dat halveert de keuze meteen.</p>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 8 · Vijf vragen</p>
+    <h2>Even nagaan wat is blijven hangen</h2>
+    <div id="wquiz"></div>
+    <p class="score" id="wscore"></p>
+    <h3>Veldopdracht voor het volgende bezoek</h3>
+    <div class="chk">
+      <label><input type="checkbox" id="w1"><span>Herken drie struiken in de haag aan hun winterknoppen alleen. Controleer pas daarna op het etiket of de bestelbon.</span></label>
+      <label><input type="checkbox" id="w2"><span>Neem één plant die nu nog groen is, doorloop de mini-sleutel en noteer de familie. Pas daarna mag de app.</span></label>
+      <label><input type="checkbox" id="w3"><span>Maak van één soort een fotoset van vijf: geheel, blad boven, blad onder, stengel, knop of bloem. Dat is je eerste herbariumpagina.</span></label>
+    </div>
+    <h3>De vraag die open blijft</h3>
+    <div class="card">
+      <p class="open-q">Ken je een plant als je haar naam weet?</p>
+      <p class="muted small">De plant weet de jouwe ook niet. Neem de vraag mee naar buiten.</p>
+    </div>
+    <footer><p class="muted small">Proefmodule op basis van algemene plantkunde. Voor echt determineren: de Heukels' Flora van Nederland of de Nouvelle Flore de la Belgique. Officiële leerstof bij <a href="https://www.inverde.be/opleidingen/natuurmanagement-basis-zelfstudie">Inverde</a>.</p></footer>
   </section>
   </div>
 
@@ -601,6 +1060,113 @@ nav.bar[hidden]{display:none}
     ['Je telt in 2026 veel meer zwammen dan in 2023. Wat kijk je eerst na?',['Of het natter was','Of je even vaak en even lang ging kijken','Of de soorten veranderd zijn'],1,'Waarnemersinspanning. Zonder vaste methode vergelijk je vooral je eigen agenda.'],
     ['Welke zwammen gelden als keurmerk voor oud, schraal grasland?',['Inktzwammen','Wasplaten','Weidechampignons'],1,'Wasplaten verdwijnen bij bemesting en keren pas na vele jaren terug.']
   ],'De getuigen bevestigen je verklaring.','De getuigen spreken elkaar tegen. Nog een ronde.');
+
+  // module 2: maaikalender, soorten, quiz
+  var G={
+    gazon:['Wat je krijgt','Een dicht, kort tapijt. Madeliefje en witte klaver houden het vol, bijna niets anders bloeit lang genoeg om zaad te zetten.','Wanneer zinvol','Voor paden en speelplekken. Als weg naar bloemen: nee. Je voert wel wat af, maar je haalt elke bloem weg voor ze iets kan doen.'],
+    juni:['Wat je krijgt','Vroege bloeiers zoals sleutelbloem hebben hun zaad al gezet. Margriet en ratelaar worden onthoofd. Je haalt veel voedsel weg, want het gras staat op zijn rijkst.','Wanneer zinvol','Op rijke grond, als eerste van twee maaibeurten. Alleen gebruikt, blijven de zomerbloeiers achter.'],
+    juli:['Wat je krijgt','Ratelaar, margriet en de meeste grassen hebben zaad gezet. Het hooi is grover en armer, dus je voert per kilo minder voedsel af.','Wanneer zinvol','Het klassieke ritme voor een hooiland dat al mager is. Op een verse paardenweide te traag: het gras wordt hoog, valt om en verstikt de rest.'],
+    twee:['Wat je krijgt','De meeste afvoer van voedsel per jaar. Het gras krijgt nooit de kans om alles dicht te groeien.','Wanneer zinvol','De beste start op een oude paardenweide. Valt de grasgroei na enkele jaren duidelijk terug, dan schuif je naar één beurt eind juli.'],
+    okt:['Wat je krijgt','Een zomer lang bloei en insecten, daarna een bruine massa die je moeilijk droog krijgt. De planten hebben hun voedsel al naar de wortels gestuurd.','Wanneer zinvol','Voor zomen en ruigtes die je om de één à twee jaar wil openhouden. Als verschraling bijna nutteloos: je draagt vooral stro weg.']
+  };
+  pick($('gopts'),function(k){var r=G[k]; $('gout').innerHTML='<p class="yr">'+r[0]+'</p><p>'+r[1]+'</p><p class="yr">'+r[2]+'</p><p>'+r[3]+'</p>';});
+  [
+    ['Engels raaigras','ray-grass anglais','Glanzend donkergroen blad, aartjes plat tegen de stengel. Het werkpaard van bemeste weides. Veel ervan: je staat aan het rijke eind.'],
+    ['Ridderzuring','rumex à feuilles obtuses','Brede bladeren tot een halve meter lang. Wijst op veel voedsel en kapotgetrapte zode. Een vaste gast op oude paardenweides.'],
+    ['Gewone margriet','grande marguerite','Wit met een geel hart, bloeit vanaf mei. Een van de eerste bloemen die terugkomt als je verschraalt: het teken dat het werkt.'],
+    ['Knoopkruid','centaurée jacée','Paarse borstel op een hard knopje, van juni tot de herfst. Magneet voor vlinders en hommels, vaste waarde in glanshaverhooiland.'],
+    ['Kleine ratelaar','petit rhinanthe','Eenjarige halfparasiet die sap tapt uit graswortels. Remt het gras af en maakt zo plaats voor anderen. Rijpe zaden ratelen in hun dopjes.'],
+    ['Kleine pimpernel','petite pimprenelle','Blad als een rijtje getande muntjes, ruikt naar komkommer. Een kalkminnaar: duikt ze op, dan spreekt de kalk eronder.']
+  ].forEach(function(s){var b=document.createElement('button'); b.type='button'; b.className='sp';
+    b.innerHTML='<span class="nl">'+s[0]+'<i>Frans?</i></span><span class="back"><span class="fr">'+s[1]+'</span><br>'+s[2]+'</span>';
+    b.addEventListener('click',function(){b.classList.toggle('open');}); $('gspp').appendChild(b);});
+  quiz('gquiz','gscore',[
+    ['Wat is het verschil tussen een weide en een hooiland?',['Een weide is natter','Een weide wordt begraasd, een hooiland gemaaid','Een hooiland ligt hoger'],1,'Het beheer maakt het verschil: dier of maaier.'],
+    ['Welke voedingsstof remt verschralen meestal het langst af?',['Stikstof','Kalium','Fosfor'],2,'Fosfor kleeft aan bodemdeeltjes en verdwijnt vooral via afgevoerd maaisel.'],
+    ['Je wil kleine ratelaar houden. Wanneer maai je ten vroegste?',['Begin mei','Half juni','Half juli'],2,'Als eenjarige moet ze eerst zaad zetten.'],
+    ['Waarom laat je bij elke maaibeurt een stuk staan?',['Om brandstof te sparen','Als vluchtplek voor dieren en zaadbron voor planten','Omdat het gras daar sneller verschraalt'],1,'Gefaseerd maaien: telkens een ander stuk, nooit alles tegelijk.'],
+    ['Wat is een zoom?',['Een strook halfhoge kruiden tussen grasland en struweel','Een gemaaid pad langs de haag','De onderste takken van een haag'],0,'De overgangsstrook, vaak de soortenrijkste plek van het perceel.']
+  ],'Het gras ligt plat van bewondering.','Nog een maaibeurt nodig. Afvoeren niet vergeten.');
+
+  function cards(boxId,list){list.forEach(function(s){var b=document.createElement('button'); b.type='button'; b.className='sp';
+    b.innerHTML='<span class="nl">'+s[0]+'<i>Frans?</i></span><span class="back"><span class="fr">'+s[1]+'</span><br>'+s[2]+'</span>';
+    b.addEventListener('click',function(){b.classList.toggle('open');}); $(boxId).appendChild(b);});}
+
+  // module 3: bos
+  var B={
+    niets:['Jaar 10','Het bos sluit zich verder. Hier en daar valt een boom om en laat een gat met licht. Dood hout stapelt zich langzaam op.','Jaar 30','Een donkerder bos met meer dood hout dan bijna eender welk beheerd bos. Goed voor zwammen, kevers en spechten. Voorjaarsbloemen blijven, maar zonminnende vlinders verdwijnen.'],
+    hakhout:['Jaar 3','Volle zon op de bosbodem. Een explosie van bloemen, braam en vlinders. De stobben lopen massaal opnieuw uit.','Jaar 30','Een lappendeken van jonge en oudere percelen, als je het gefaseerd doet. Veel licht, weinig dikke bomen, weinig dik dood hout. Zo zagen veel hellingen in de streek eruit toen hout, houtskool en eikenschors voor de looierijen nog geld waren.'],
+    middel:['Jaar 3','Zoals hakhout, maar met een paar grote eiken die boven de kaalslag uitsteken.','Jaar 30','Het beste van twee werelden: licht onderaan, oude bomen bovenaan. Arbeidsintensief, en daarom bijna overal verdwenen.'],
+    hoog:['Jaar 10','Rechte, gelijkmatige stammen. Ruimte tussen de bomen, maar weinig variatie in leeftijd.','Jaar 30','Een net, productief bos. Weinig dood hout tenzij je het bewust laat liggen. Met wat habitatbomen en open plekken kan het een redelijk compromis zijn.'],
+    spar:['Jaar 10','Een dichte, donkere jonge aanplant. Onder de sparren groeit bijna niets.','Jaar 30','Een donker, eenvormig bos met een zure naaldlaag. Kwetsbaar voor droogte, storm en schorskevers, wat de voorbije jaren in de Ardennen pijnlijk duidelijk werd. De bosanemoon komt niet terug.']
+  };
+  pick($('bopts'),function(k){var r=B[k]; $('bout').innerHTML='<p class="yr">'+r[0]+'</p><p>'+r[1]+'</p><p class="yr">'+r[2]+'</p><p>'+r[3]+'</p>';});
+  cards('bspp',[
+    ['Bosanemoon','anémone sylvie','Witte bloem in maart en april, voor de bomen uitlopen. Oud-bosplant: verspreidt zich heel traag via wortelstokken.'],
+    ['Daslook','ail des ours','Brede, glanzende bladeren en een sterke looklucht in april. Wijst op een vochtige, voedselrijke bosbodem op kalk of leem.'],
+    ['Eenbes','parisette à quatre feuilles','Vier bladeren in een kruis met één bes in het midden. Giftig, zeldzaam opvallend, en een stevige aanwijzing voor oud bos.'],
+    ['Gele dovenetel','lamier jaune','Gele lipbloem op een vierkante stengel, in het voorjaar. Typisch voor rijk beukenbos, zoals 9130.'],
+    ['Hazelaar','noisetier','Hangende gele katjes, nu al zichtbaar. Klassieke hakhoutstruik: na het afzetten loopt hij met tientallen scheuten opnieuw uit.'],
+    ['Amerikaanse vogelkers','cerisier tardif','Glanzend blad, zwarte bessen in trossen. Ontsnapte exoot die de struiklaag kan dichtzetten. Herkennen om te weten wat je niet wil.']
+  ]);
+  quiz('bquiz','bscore',[
+    ['Waarom bloeien veel bosplanten vroeg in het voorjaar?',['Omdat ze vorst nodig hebben','Omdat er voor de bladeren uitlopen nog licht op de bodem valt','Omdat er dan meer bestuivers zijn'],1,'Na het uitlopen van de beuk is het licht op de bodem bijna weg.'],
+    ['Wat is hakhout?',['Bomen periodiek tot tegen de grond afzetten, waarna ze opnieuw uitlopen','Bomen snoeien tot knotbomen','Alleen de dikste bomen kappen'],0,'De stobbe blijft leven en schiet opnieuw uit. Om de 15 tot 20 jaar is een richtwaarde.'],
+    ['Wat is een habitatboom?',['Een boom die bij een woning staat','Een levende boom met holtes, rot of uitvloeiend sap, gelaten voor de bewoners','Een aangeplante inheemse boom'],1,'Zoals jullie eik met slijmuitvloei.'],
+    ['Veel bosanemoon in een bos wijst vooral op:',['Een jong, net aangeplant bos','Zure bodem','Een bos dat er al heel lang staat'],2,'Oud-bosplanten verspreiden zich heel traag.'],
+    ['Wat gebeurt er onder een dichte fijnsparaanplant?',['Een rijke kruidlaag','Weinig ondergroei en een zure naaldlaag','Veel voorjaarsbloeiers'],1,'Donker en zuur: de onderste verdiepingen blijven leeg.']
+  ],'Het bos knikt. Traag, maar het knikt.','Nog een ronde. Bossen hebben ook tijd nodig.');
+
+  // module 4: plantenkennis
+  var K={
+    s:['Zijn de bladeren lang en smal, met evenwijdige nerven zoals bij gras?','g1','b1'],
+    g1:['Is de stengel rond en hol, met verdikte knopen?','Grassen','g2'],
+    g2:['Is de stengel driekantig als je hem tussen je vingers rolt?','Zeggen','Russen'],
+    b1:['Is de stengel vierkant, met de bladeren in paren tegenover elkaar?','Lipbloemen','b2'],
+    b2:['Staan de bloempjes in een scherm, met stelen die uit één punt komen zoals de baleinen van een paraplu?','Schermbloemen','b3'],
+    b3:['Is wat op één bloem lijkt eigenlijk een hoofdje vol mini-bloemetjes, zoals bij een margriet?','Composieten','b4'],
+    b4:['Heeft de bloem een rechtopstaande vlag, twee zwaarden opzij en een kiel onderaan, zoals een erwtenbloem?','Vlinderbloemen','b5'],
+    b5:['Heeft de bloem vier losse kroonbladen in een kruis?','Kruisbloemen','Iets anders']
+  };
+  var F={
+    'Grassen':'Glanshaver, raaigras, kamgras. Kijk verder naar de bloeiwijze: aar of pluim.',
+    'Zeggen':'Zeggen hebben kanten. Vaak op nattere plekken. Kijk na een regenbui waar ze staan.',
+    'Russen':'Russen zijn rond, zonder knopen, met een gevuld merg. Vaak een teken van natte, verdichte grond, zoals op een oude paardenweide.',
+    'Lipbloemen':'Dovenetel, tijm, munt, brunel. Wrijf aan een blad: veel lipbloemen ruiken.',
+    'Schermbloemen':'Fluitenkruid, berenklauw, peen. Opgelet: in deze familie zitten ook dodelijk giftige soorten. Niet aankomen zonder zekerheid.',
+    'Composieten':'Margriet, knoopkruid, paardenbloem, duizendblad. De grootste familie in een bloemrijk grasland.',
+    'Vlinderbloemen':'Klaver, rolklaver, wikke. Ze binden zelf stikstof, dus ze vertellen iets over je verschralen.',
+    'Kruisbloemen':'Pinksterbloem, look-zonder-look, herderstasje. Vaak vroeg in het jaar.',
+    'Iets anders':'Buiten de zes families van deze module. Tijd voor een echte flora, of een tweede mening van een app.'
+  };
+  var trail=[];
+  function key(n){
+    var box=$('key');
+    if(K[n]){
+      var q=K[n];
+      box.innerHTML='<p class="trail">Vraag '+(trail.length+1)+'</p><p class="kq">'+q[0]+'</p><div class="kb"><button type="button" class="y" data-to="'+q[1]+'">Ja</button><button type="button" data-to="'+q[2]+'">Nee</button>'+(trail.length?'<button type="button" data-to="__s">Opnieuw</button>':'')+'</div>';
+    }else{
+      box.innerHTML='<p class="trail">Na '+trail.length+' vragen</p><p class="fam">'+n+'</p><p>'+F[n]+'</p><div class="kb"><button type="button" data-to="__s">Opnieuw</button></div>';
+    }
+  }
+  $('key').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; var to=b.dataset.to;
+    if(to==='__s'){trail=[]; key('s');} else {trail.push(to); key(to);}});
+  key('s');
+  cards('wspp',[
+    ['Beuk','hêtre','Lange, spitse, sigaarvormige knoppen die schuin van de twijg afstaan. Verspreid. Onmiskenbaar zodra je het één keer gezien hebt.'],
+    ['Haagbeuk','charme','Kleinere spitse knoppen die tegen de twijg aanliggen. Verspreid. Houdt in de haag vaak zijn dorre bladeren tot in het voorjaar.'],
+    ['Hazelaar','noisetier','Stompe, eivormige knoppen op een behaarde twijg, en de katjes hangen er nu al. Verspreid.'],
+    ['Gewone es','frêne commun','Dikke, matzwarte knoppen, tegenoverstaand. Alsof iemand de twijgtoppen in roet heeft gedoopt.'],
+    ['Zomereik','chêne pédonculé','Knoppen in een trosje aan de top van de twijg. Verspreid. Vaak hangen er nog dorre bladeren aan jonge eiken.'],
+    ['Gewone vlier','sureau noir','Tegenoverstaande knoppen, schors vol kurkwratjes. Breek een twijg: binnenin zit wit, zacht merg.']
+  ]);
+  quiz('wquiz','wscore',[
+    ['Een vierkante stengel met tegenoverstaande bladeren wijst vooral op:',['Composieten','Lipbloemen','Grassen'],1,'De klassieke lipbloemencombinatie, vaak met geur erbij.'],
+    ['Waarom gebruik je de wetenschappelijke naam?',['Omdat ze korter is','Omdat één soort overal dezelfde naam heeft','Omdat het examen erom vraagt'],1,'Nederlandse en Franse namen verschillen per streek, de Latijnse niet. Het examen vraagt wel Nederlandse namen.'],
+    ['Zeggen hebben ...',['knopen','kanten','holle stengels'],1,'Zeggen hebben kanten, russen zijn rond, grassen hebben knopen tot op de grond.'],
+    ['Waarom vertelt veel klaver iets over verschralen?',['Klaver bindt zelf stikstof en wint dus op stikstofarme grond','Klaver groeit alleen op zure grond','Klaver verdraagt geen maaien'],0,'Vlinderbloemen halen hun stikstof uit de lucht.'],
+    ['Lange, spitse, sigaarvormige knoppen die van de twijg afstaan. Welke boom?',['Haagbeuk','Es','Beuk'],2,'Haagbeuk heeft kleinere knoppen tegen de twijg, es zwarte tegenoverstaande.']
+  ],'De flora mag even dicht.','Nog eens door de sleutel. Ja, nee, ja.');
 
   [].forEach.call(document.querySelectorAll('.chk input'),function(c){c.checked=!!state.chk[c.id]; c.addEventListener('change',function(){state.chk[c.id]=c.checked; save();});});
   render(false);
