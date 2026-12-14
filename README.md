@@ -7,6 +7,9 @@ Installeerbare web-app (PWA) die offline werkt.
 - Module P: Paddenstoelen als getuigen (op basis van de Burnot Boswijzer)
 - Module 2: Grasland
 - Module 3: Bos
+- Module 3B: Dood hout
+- Module 3C: Hakhout in de Condroz
+- Module 3D: Oud bos en zijn planten
 - Module 4: Plantenkennis
 
 Nieuwe module toegevoegd? Verhoog `VERSION` in `sw.js`, dan halen de telefoons de nieuwe versie op.
