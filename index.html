@@ -150,6 +150,19 @@ nav.bar[hidden]{display:none}
 .bars span.hi{background:var(--tape);opacity:1}
 .bars-l{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;font-family:var(--mono);font-size:11px;text-align:center;color:var(--muted);margin-bottom:14px}
 .bars-l b{color:var(--tape);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chips button{font:inherit;font-size:14.5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chips button[aria-pressed="true"]{border-color:var(--tape);box-shadow:inset 0 0 0 1px var(--tape)}
+.tbtns{display:grid;gap:8px;margin:0 0 14px}
+.tbtn{font:inherit;font-weight:600;border-radius:10px;padding:13px 16px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:100%;text-align:center}
+.tbtn.pri{background:var(--spruce);border-color:var(--spruce);color:var(--bg)}
+.tbx{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;align-items:end;height:80px;margin:10px 0 4px}
+.tbx span{background:var(--spruce);border-radius:3px 3px 0 0;min-height:2px;opacity:.75}
+.tbx span.nw{background:var(--line);opacity:1}
+.tbx-l{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;font-family:var(--mono);font-size:10.5px;text-align:center;color:var(--muted)}
+.tq{font-family:var(--display);font-size:21px;line-height:1.3;font-weight:500;margin:0 0 12px}
+.warn{color:var(--bad);font-weight:600}
+.mod.train{border-color:var(--spruce);box-shadow:inset 4px 0 0 var(--spruce)}
 .out .bars{height:90px}
 .grad{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 6px}
 .grad div{border-radius:6px;padding:10px 8px;font-size:12.5px;line-height:1.3;background:var(--spruce-soft);color:var(--ink)}
@@ -177,6 +190,7 @@ nav.bar[hidden]{display:none}
     <h1>Leren kijken naar 3.017 m² en alles eromheen</h1>
     <p class="lead">Korte modules van een kwartier. Elke stap begint met een vraag, elk idee landt op het perceel.</p>
     <div class="mods">
+      <button type="button" class="mod train" data-open="tr" data-time=""><span class="m">Elke dag · 10 min</span><span class="t">Soortentrainer</span><span class="p"></span></button>
       <button type="button" class="mod" data-open="m1" data-time="15 min"><span class="m">Module 1</span><span class="t">Inleiding natuurbeheer</span><span class="p"></span></button>
       <button type="button" class="mod" data-open="mp" data-time="15 min · op je eigen data"><span class="m">Module P</span><span class="t">Paddenstoelen als getuigen</span><span class="p"></span></button>
       <button type="button" class="mod" data-open="m2" data-time="15 min"><span class="m">Module 2</span><span class="t">Grasland</span><span class="p"></span></button>
@@ -188,6 +202,8 @@ nav.bar[hidden]{display:none}
     </div>
     <p class="muted small">Je voortgang wordt op dit toestel bewaard.</p>
   </main>
+
+  <div class="module" id="tr" data-label="Soortentrainer"><section class="step"><div id="trv"></div></section></div>
 
   <div class="module" id="m1" data-label="Module 1">
   <!-- 0 -->
@@ -1369,15 +1385,17 @@ nav.bar[hidden]{display:none}
     var id=state.mod; save();
     home.classList.toggle('on',!id);
     Object.keys(mods).forEach(function(k){mods[k].el.classList.toggle('on',k===id);});
-    bar.hidden=!id; dots.innerHTML='';
+    bar.hidden=!id||id==='tr'; dots.innerHTML='';
     if(!id){
       where.textContent='Overzicht';
       [].forEach.call(document.querySelectorAll('.mod[data-open]'),function(b){
+        if(b.dataset.open==='tr'){b.querySelector('.p').textContent=window.trStatus?window.trStatus():''; return;}
         var m=mods[b.dataset.open], p=state.pos[b.dataset.open], el=b.querySelector('.p');
         b.classList.toggle('busy',p>0&&p<m.steps.length-1);
         el.textContent=(p===undefined?'Nog niet begonnen':(p>=m.steps.length-1?'Doorlopen':'Bezig: stap '+(p+1)+' van '+m.steps.length))+' · '+b.dataset.time;
       });
     }else{
+      if(id==='tr'){mods.tr.steps[0].classList.add('on'); where.textContent='Soortentrainer'; if(window.trOpen) window.trOpen(); if(scroll) window.scrollTo(0,0); return;}
       var m=mods[id], i=Math.min(state.pos[id]||0,m.steps.length-1);
       m.steps.forEach(function(el,n){el.classList.toggle('on',n===i); var d=document.createElement('span'); d.className=n<i?'done':(n===i?'now':''); dots.appendChild(d);});
       where.textContent=m.label+' · stap '+(i+1)+'/'+m.steps.length;
@@ -1650,6 +1668,174 @@ nav.bar[hidden]{display:none}
     ['Waarom vertelt veel klaver iets over verschralen?',['Klaver bindt zelf stikstof en wint dus op stikstofarme grond','Klaver groeit alleen op zure grond','Klaver verdraagt geen maaien'],0,'Vlinderbloemen halen hun stikstof uit de lucht.'],
     ['Lange, spitse, sigaarvormige knoppen die van de twijg afstaan. Welke boom?',['Haagbeuk','Es','Beuk'],2,'Haagbeuk heeft kleinere knoppen tegen de twijg, es zwarte tegenoverstaande.']
   ],'De flora mag even dicht.','Nog eens door de sleutel. Ja, nee, ja.');
+
+  // soortentrainer
+  function M(a,b){var r=[],m=a;for(var k=0;k<12;k++){r.push(m); if(m===b) break; m=m%12+1;} return r;}
+  var A=M(1,12);
+  var SP2=[
+    ["eik","Zomereik","ch\u00eane p\u00e9doncul\u00e9","Quercus robur","Napfamilie","boom","Eikels aan een lange steel, blad bijna zonder steel. In de winter knoppen in een trosje aan de twijgtop.",A],
+    ["beuk","Beuk","h\u00eatre","Fagus sylvatica","Napfamilie","boom","Gladde, grijze stam. Lange, spitse, sigaarvormige knoppen die van de twijg afstaan.",A],
+    ["kastanje","Tamme kastanje","ch\u00e2taignier","Castanea sativa","Napfamilie","boom","Lange, scherp gezaagde bladeren. Stekelige bolsters met glanzende noten. Oude stammen met spiraalgedraaide schors.",A],
+    ["haagbeuk","Haagbeuk","charme","Carpinus betulus","Berkenfamilie","boom","Gegroefde, grijze stam die op spieren lijkt. Kleine, spitse knoppen tegen de twijg. Houdt in een haag zijn dorre bladeren vast.",A],
+    ["hazelaar","Hazelaar","noisetier","Corylus avellana","Berkenfamilie","boom","Meerstammige struik. Hangende gele katjes, al zichtbaar in de winter. Ronde, behaarde bladeren.",A],
+    ["berk","Ruwe berk","bouleau verruqueux","Betula pendula","Berkenfamilie","boom","Witte schors met zwarte strepen. Ruitvormig, dubbel gezaagd blad aan hangende twijgen.",A],
+    ["es","Gewone es","fr\u00eane commun","Fraxinus excelsior","Olijffamilie","boom","Dikke, matzwarte knoppen, tegenoverstaand. Samengesteld blad met veel blaadjes.",A],
+    ["esdoorn","Gewone esdoorn","\u00e9rable sycomore","Acer pseudoplatanus","Zeepboomfamilie","boom","Groene knoppen, tegenoverstaand. Handvormig blad. Gevleugelde vruchten in paren.",A],
+    ["linde","Winterlinde","tilleul \u00e0 petites feuilles","Tilia cordata","Kaasjeskruidfamilie","boom","Hartvormig blad met roestbruine haarplukjes in de nerfoksels aan de onderkant. Vruchtjes aan een vliezig schutblad.",A],
+    ["vlier","Gewone vlier","sureau noir","Sambucus nigra","Muskuskruidfamilie","boom","Tegenoverstaande knoppen, schors vol kurkwratjes, wit en zacht merg. Witte bloemschermen in juni.",A],
+    ["sleedoorn","Sleedoorn","prunellier","Prunus spinosa","Rozenfamilie","boom","Zwarte twijgen met doornen. Bloeit wit voor de bladeren verschijnen. Blauwzwarte, wrange vruchtjes.",A],
+    ["meidoorn","Eenstijlige meidoorn","aub\u00e9pine \u00e0 un style","Crataegus monogyna","Rozenfamilie","boom","Diep ingesneden blad en doorns. Bloeit wit in mei, na het blad. Rode besjes met \u00e9\u00e9n pit.",A],
+    ["vogelkers","Amerikaanse vogelkers","cerisier tardif","Prunus serotina","Rozenfamilie","boom","Glanzend, leerachtig blad. Zwarte bessen in hangende trossen. Uitheemse soort die de struiklaag dichtzet.",A],
+    ["braam","Gewone braam","ronce","Rubus fruticosus","Rozenfamilie","boom","Stekelige, boogvormig overhangende ranken. Witte tot roze bloemen. Zwarte, samengestelde vruchten.",A],
+    ["spar","Fijnspar","\u00e9pic\u00e9a","Picea abies","Dennenfamilie","boom","Naaldboom met hangende kegels en stekelige, vierkante naalden rondom de twijg. Loopt niet opnieuw uit na afzagen.",A],
+    ["brandnetel","Grote brandnetel","grande ortie","Urtica dioica","Brandnetelfamilie","kruid","Brandharen. Gezaagde, tegenoverstaande bladeren. Hangende groene bloeiaren. Wijst op veel stikstof.",M(3,10)],
+    ["ridderzuring","Ridderzuring","rumex \u00e0 feuilles obtuses","Rumex obtusifolius","Duizendknoopfamilie","kruid","Zeer brede, platte bladeren tot een halve meter lang. Roestbruine vruchtpluimen in de zomer.",M(4,10)],
+    ["duizendknoop","Japanse duizendknoop","renou\u00e9e du Japon","Reynoutria japonica","Duizendknoopfamilie","kruid","Bamboeachtige, holle stengels tot drie meter, zigzag vertakt. Grote, bijna driehoekige bladeren. Uitheems en invasief.",M(4,10)],
+    ["margriet","Gewone margriet","grande marguerite","Leucanthemum vulgare","Composietenfamilie","kruid","Groot wit bloemhoofdje met geel hart op een rechte stengel. Bloeit vanaf mei in schraler grasland.",M(5,8)],
+    ["knoopkruid","Knoopkruid","centaur\u00e9e jac\u00e9e","Centaurea jacea","Composietenfamilie","kruid","Paarse borstel bovenop een hard, geschubd knopje. Bloeit van juni tot de herfst. Magneet voor vlinders.",M(6,10)],
+    ["madeliefje","Madeliefje","p\u00e2querette","Bellis perennis","Composietenfamilie","kruid","Klein wit bloemhoofdje met geel hart, boven een rozet plat tegen de grond. Bloeit bijna het hele jaar in kort gras.",A],
+    ["duizendblad","Duizendblad","achill\u00e9e millefeuille","Achillea millefolium","Composietenfamilie","kruid","Vlakke, witte schermpjes van kleine bloemhoofdjes. Fijn, veervormig verdeeld blad.",M(6,10)],
+    ["ratelaar","Kleine ratelaar","petit rhinanthe","Rhinanthus minor","Bremraapfamilie","kruid","Gele bloem in een opgeblazen kelk. Rijpe zaden ratelen in de dopjes. Halfparasiet op graswortels.",M(5,7)],
+    ["pimpernel","Kleine pimpernel","petite pimprenelle","Sanguisorba minor","Rozenfamilie","kruid","Blad als een rijtje getande muntjes, ruikt naar komkommer. Bolletjes van groenige bloempjes. Kalkminnaar.",M(4,10)],
+    ["anemoon","Bosanemoon","an\u00e9mone sylvie","Anemone nemorosa","Ranonkelfamilie","kruid","Witte bloem in maart en april, voor de bomen uitlopen. Drie gedeelde bladeren in een krans onder de bloem. Oud-bosplant.",M(3,5)],
+    ["daslook","Daslook","ail des ours","Allium ursinum","Narcisfamilie","kruid","Brede, glanzende bladeren die elk apart uit de grond komen. Sterke looklucht. Witte stervormige bloempjes in een scherm.",M(3,5)],
+    ["lelietje","Lelietje-van-dalen","muguet","Convallaria majalis","Aspergefamilie","kruid","Witte, geurende klokjes aan een trosje. Twee bladeren die samen uit een schede komen. Geen looklucht.",M(4,6),"g"],
+    ["eenbes","Eenbes","parisette \u00e0 quatre feuilles","Paris quadrifolia","Melanthiaceae","kruid","Vier bladeren in een kruis rond \u00e9\u00e9n stengel, met \u00e9\u00e9n blauwzwarte bes in het midden. Aanwijzing voor oud bos.",M(4,8),"g"],
+    ["dovenetel","Gele dovenetel","lamier jaune","Lamium galeobdolon","Lipbloemenfamilie","kruid","Gele lipbloem op een vierkante stengel, vaak met zilverwit gevlekte bladeren. In rijk loofbos.",M(4,6)],
+    ["brunel","Gewone brunel","brunelle commune","Prunella vulgaris","Lipbloemenfamilie","kruid","Paarsblauwe lipbloemen in een dicht, rechthoekig aartje. Vierkante stengel. In kort gras.",M(6,9)],
+    ["slanke","Slanke sleutelbloem","primev\u00e8re \u00e9lev\u00e9e","Primula elatior","Sleutelbloemfamilie","kruid","Bleekgele, wijd open bloemen zonder oranje vlekjes, in een tuil op \u00e9\u00e9n steel. In vochtig bos.",M(3,5)],
+    ["gulden","Gulden sleutelbloem","coucou","Primula veris","Sleutelbloemfamilie","kruid","Dottergele, klokvormige bloemen met oranje vlekjes binnenin. In kalkrijk grasland.",M(4,5)],
+    ["bedstro","Lievevrouwebedstro","asp\u00e9rule odorante","Galium odoratum","Sterbladigenfamilie","kruid","Kransen van zes tot acht smalle blaadjes rond de stengel. Witte sterretjes in mei. Gedroogd geurt het naar hooi.",M(4,6)],
+    ["kleefkruid","Kleefkruid","gaillet gratteron","Galium aparine","Sterbladigenfamilie","kruid","Kleeft aan alles door kleine haakjes. Kransen van smalle blaadjes. Ligt over andere planten heen.",M(4,9)],
+    ["muskuskruid","Muskuskruid","moschatelline","Adoxa moschatellina","Muskuskruidfamilie","kruid","Klein en groen, met vijf bloemetjes als de zijden van een dobbelsteen. Vroeg in het voorjaar in bos.",M(3,5)],
+    ["maagdenpalm","Kleine maagdenpalm","petite pervenche","Vinca minor","Maagdenpalmfamilie","kruid","Blauwe bloem met vijf scheve slippen op kruipende, groenblijvende stengels. Oud-bosplant, maar ook verwilderd uit tuinen.",A],
+    ["klaver","Witte klaver","tr\u00e8fle blanc","Trifolium repens","Vlinderbloemenfamilie","kruid","Drietallig blad met een lichte vlek. Witte bolletjes van kleine vlinderbloemetjes op kruipende stengels. Bindt zelf stikstof.",M(5,10)],
+    ["rolklaver","Gewone rolklaver","lotier cornicul\u00e9","Lotus corniculatus","Vlinderbloemenfamilie","kruid","Gele vlinderbloemen in een kransje, vaak met oranjerood. Peulen die uitstaan als vogelpootjes.",M(5,9)],
+    ["fluitenkruid","Fluitenkruid","cerfeuil des bois","Anthriscus sylvestris","Schermbloemenfamilie","kruid","Witte bloemschermen in april en mei langs wegranden. Fijn, varenachtig blad. Holle, behaarde stengel zonder vlekken.",M(4,6)],
+    ["scheerling","Gevlekte scheerling","grande cigu\u00eb","Conium maculatum","Schermbloemenfamilie","kruid","Gladde stengel met paarse vlekken en een onaangename muizengeur. Witte schermen in de zomer.",M(6,8),"g"],
+    ["berenklauw","Gewone berenklauw","berce commune","Heracleum sphondylium","Schermbloemenfamilie","kruid","Brede, ruwe, gelobde bladeren. Grote witte schermen. Het sap kan in de zon de huid verbranden.",M(6,9)],
+    ["pinksterbloem","Pinksterbloem","cardamine des pr\u00e9s","Cardamine pratensis","Kruisbloemenfamilie","kruid","Lila, vierdelige bloem in een kruis. In vochtig grasland in april en mei.",M(4,5)],
+    ["glanshaver","Glanshaver","fromental","Arrhenatherum elatius","Grassenfamilie","gras","Hoog gras met een losse, glanzende pluim. Het typische gras van hooiland dat gemaaid en niet zwaar bemest wordt.",M(5,9)],
+    ["raaigras","Engels raaigras","ray-grass anglais","Lolium perenne","Grassenfamilie","gras","Glanzend donkergroen blad. Aartjes in twee rijen, plat tegen de stengel. Werkpaard van bemeste weides.",M(5,9)],
+    ["kamgras","Kamgras","cr\u00e9telle","Cynosurus cristatus","Grassenfamilie","gras","Smalle aar met alle aartjes naar \u00e9\u00e9n kant, zoals een kam. In begraasd grasland.",M(6,8)],
+    ["gierstgras","Bosgierstgras","millet diffus","Milium effusum","Grassenfamilie","gras","Luchtig, ijl gras met een wijd uitstaande pluim. In schaduwrijk loofbos.",M(5,7)],
+    ["pitrus","Pitrus","jonc \u00e9pars","Juncus effusus","Russenfamilie","gras","Ronde, gladde stengels zonder knopen, gevuld met wit merg. Zijdelings een bruin pluimpje. Wijst op natte, verdichte grond.",A],
+    ["zegge","Hangende zegge","la\u00eeche pendante","Carex pendula","Cypergrassenfamilie","gras","Driekantige stengel, brede bladeren en lange, hangende aren. In vochtig bos.",A],
+    ["tonder","Echte tonderzwam","amadouvier","Fomes fomentarius","Polyporaceae","zwam","Grijze paardenhoef op beuk, overjarig. Groeit elk jaar een laag aan. Witrot.",A],
+    ["porselein","Porseleinzwam","mucidule visqueuse","Oudemansiella mucida","Physalacriaceae","zwam","Doorschijnend wit, slijmerig hoedje met ring, hoog op dode beukentakken.",M(8,11)],
+    ["zwavelzwam","Zwavelzwam","polypore soufr\u00e9","Laetiporus sulphureus","Fomitopsidaceae","zwam","Felgele en oranje consoles in dakpanlagen, vaak op eik. Bruinrot.",M(5,9)],
+    ["zwavelkop","Gewone zwavelkop","hypholome en touffe","Hypholoma fasciculare","Strophariaceae","zwam","Zwavelgele bundels op stronken, plaatjes groenig. Bijna het hele jaar door.",A],
+    ["gewei","Geweizwam","xylaire du bois","Xylaria hypoxylon","Xylariaceae","zwam","Klein zwart gewei met witte, poederige toppen op dood hout.",A],
+    ["trilzwam","Gele trilzwam","tr\u00e9melle m\u00e9sent\u00e9rique","Tremella mesenterica","Tremellaceae","zwam","Oranjegele gelei op dode takken. Verschrompelt bij droogte, zwelt weer op na regen. Parasiet op korstzwammen.",M(10,3)],
+    ["parasol","Grote parasolzwam","coulemelle","Macrolepiota procera","Agaricaceae","zwam","Grote hoed met bruine schubben, een dubbele ring die je kan verschuiven en een getijgerde steel. Langs bosranden.",M(7,10)],
+    ["fluweel","Gewoon fluweelpootje","collybie \u00e0 pied velout\u00e9","Flammulina velutipes","Physalacriaceae","zwam","Oranjebruin, kleverig hoedje in bundels op dood loofhout. Fluwelig donkere steel zonder ring. Wintersoort.",M(11,3)],
+    ["mosklokje","Bundelmosklokje","gal\u00e8re margin\u00e9e","Galerina marginata","Hymenogastraceae","zwam","Kleine bruine paddenstoeltjes in bundels op hout, met een ringzone op de steel.",M(9,3),"g"],
+    ["parelamaniet","Parelamaniet","amanite rougissante","Amanita rubescens","Amanitaceae","zwam","Hoed met grauwe vlokjes. Vlees kleurt roze tot wijnrood waar het beschadigd is. Ring met fijne groefjes.",M(6,10)],
+    ["panter","Panteramaniet","amanite panth\u00e8re","Amanita pantherina","Amanitaceae","zwam","Bruine hoed met zuiver witte vlokjes. Gladde ring, knol met een scherpe rand. Verkleurt niet.",M(7,10),"g"],
+    ["vliegen","Vliegenzwam","amanite tue-mouches","Amanita muscaria","Amanitaceae","zwam","Rode hoed met witte vlokjes. Ruilhandelaar van vooral berk.",M(8,11),"g"],
+    ["knolamaniet","Groene knolamaniet","amanite phallo\u00efde","Amanita phalloides","Amanitaceae","zwam","Olijfgroene hoed, witte plaatjes, een ring en een knol in een vliezige beurs.",M(7,10),"g"],
+    ["regenboog","Regenboogrussula","russule charbonni\u00e8re","Russula cyanoxantha","Russulaceae","zwam","Hoed met paars, groen en grijs door elkaar. Buigzame plaatjes die niet breken. Geen ring, geen beurs.",M(6,10)],
+    ["beukwortel","Beukwortelzwam","collybie radicante","Hymenopellis radicata","Physalacriaceae","zwam","Slank, met een lange wortelachtige steel die diep de grond in gaat. Slijmerige, gerimpelde hoed.",M(7,10)],
+    ["nevel","Nevelzwam","clitocybe n\u00e9buleux","Clitocybe nebularis","Tricholomataceae","zwam","Grote, grijze, berijpte hoed. In groepen of heksenkringen in dik strooisel. Wijst op voedselrijke bodem.",M(9,12)]
+  ];
+  var DUB=[
+    ["daslook","lelietje","Daslook ruikt naar look als je een blad fijnwrijft, en elk blad komt apart uit de grond. Lelietje-van-dalen ruikt niet naar look en heeft twee bladeren uit \u00e9\u00e9n schede. Twijfel je: niet plukken."],
+    ["fluitenkruid","scheerling","Fluitenkruid heeft een behaarde stengel zonder vlekken. Gevlekte scheerling heeft een gladde stengel met paarse vlekken en ruikt naar muizen. Schermbloemen pluk je alleen met volledige zekerheid."],
+    ["parelamaniet","panter","Parelamaniet kleurt roze tot wijnrood waar hij beschadigd is en heeft een gegroefde ring. Panteramaniet verkleurt niet, heeft zuiver witte vlokjes en een gladde ring."],
+    ["regenboog","knolamaniet","Russula\u2019s hebben geen ring en geen beurs aan de voet. De groene knolamaniet heeft beide. Graaf de voet altijd mee uit om te kijken."],
+    ["fluweel","mosklokje","Fluweelpootje heeft een fluwelig donkere steel zonder ring en een kleverige oranje hoed. Het bundelmosklokje heeft een ringzone en een bruine, niet fluwelige steel. Beide groeien op hout in de winter."],
+    ["beuk","haagbeuk","Beuk heeft lange, spitse knoppen die afstaan en een gladde stam. Haagbeuk heeft kortere knoppen tegen de twijg en een gegroefde stam."],
+    ["raaigras","kamgras","Raaigras heeft aartjes in twee rijen, plat tegen de stengel. Kamgras heeft een smalle aar met alle aartjes naar \u00e9\u00e9n kant."],
+    ["gulden","slanke","Gulden sleutelbloem: dottergeel, klokvormig, met oranje vlekjes, in grasland. Slanke sleutelbloem: bleekgeel, wijd open, zonder vlekjes, in vochtig bos."]
+  ];
+  var TKEY='veldschool-trainer', T={c:{}};
+  try{var t0=JSON.parse(localStorage.getItem(TKEY)||'null'); if(t0&&t0.c) T=t0;}catch(e){}
+  function tsave(){try{localStorage.setItem(TKEY,JSON.stringify(T));}catch(e){}}
+  function tday(){var d=new Date(); return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5);}
+  var IV=[0,1,2,4,8,16], MAAND=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  var GRP=[['alles','Alles'],['boom','Bomen en struiken'],['kruid','Kruiden'],['gras','Grassen en russen'],['zwam','Zwammen']];
+  var trSet='alles', S=null, byId={}, dubOf={}, FAMS=[];
+  SP2.forEach(function(x){byId[x[0]]=x; if(x[5]!=='zwam'&&FAMS.indexOf(x[4])<0) FAMS.push(x[4]);});
+  DUB.forEach(function(d){dubOf[d[0]]=d; dubOf[d[1]]=d;});
+  function pool(){return SP2.filter(function(x){return trSet==='alles'||x[5]===trSet;});}
+  function tstats(list){var t=tday(),r={due:0,nw:0,bx:[0,0,0,0,0,0]}; list.forEach(function(x){var c=T.c[x[0]]; if(!c){r.nw++; r.bx[0]++;} else {r.bx[c.b]++; if(c.d<=t) r.due++;}}); return r;}
+  window.trStatus=function(){var r=tstats(SP2); return (r.due?r.due+' te herhalen':'Niets te herhalen')+' \u00b7 '+r.nw+' nieuw \u00b7 '+SP2.length+' soorten';};
+  function shuf(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var x=a[i]; a[i]=a[j]; a[j]=x;} return a;}
+  function distr(sp,n,f){var out=[],seen={}; seen[f(sp)]=1; shuf(SP2.filter(function(x){return x[0]!==sp[0]&&x[5]===sp[5];})).forEach(function(x){var v=f(x); if(out.length<n&&!seen[v]){seen[v]=1; out.push(v);}}); return out;}
+  function makeQ(sp){
+    var types=['k2n','n2k','taal']; if(sp[5]!=='zwam') types.push('fam'); if(dubOf[sp[0]]) types.push('dub','dub');
+    var ty=types[Math.floor(Math.random()*types.length)], q={s:sp};
+    if(ty==='k2n'){q.p='Welke soort is dit?'; q.x=sp[6]; q.ok=sp[1]; q.o=distr(sp,3,function(x){return x[1];});}
+    else if(ty==='n2k'){q.p='Wat hoort bij <b>'+sp[1]+'</b>?'; q.ok=sp[6]; q.o=distr(sp,3,function(x){return x[6];});}
+    else if(ty==='taal'){var d=Math.floor(Math.random()*4);
+      if(d===0){q.p='Hoe heet <b>'+sp[1]+'</b> in het Frans?'; q.ok=sp[2]; q.o=distr(sp,3,function(x){return x[2];});}
+      else if(d===1){q.p='Welke soort heet in het Frans <b>'+sp[2]+'</b>?'; q.ok=sp[1]; q.o=distr(sp,3,function(x){return x[1];});}
+      else if(d===2){q.p='Wat is de wetenschappelijke naam van <b>'+sp[1]+'</b>?'; q.ok=sp[3]; q.o=distr(sp,3,function(x){return x[3];});}
+      else {q.p='Welke soort is <i>'+sp[3]+'</i>?'; q.ok=sp[1]; q.o=distr(sp,3,function(x){return x[1];});}}
+    else if(ty==='fam'){q.p='Tot welke familie behoort <b>'+sp[1]+'</b>?'; q.ok=sp[4]; q.o=shuf(FAMS.filter(function(f){return f!==sp[4];})).slice(0,3);}
+    else {var dd=dubOf[sp[0]], other=byId[dd[0]===sp[0]?dd[1]:dd[0]]; q.p='Dubbelganger. Welke van de twee past bij deze beschrijving?'; q.x=sp[6]; q.ok=sp[1]; q.o=[other[1]]; q.why=dd[2];}
+    q.opts=shuf(q.o.concat([q.ok])); return q;
+  }
+  var trv=$('trv');
+  function dash(msg){
+    S=null; var r=tstats(pool()), mx=Math.max.apply(null,r.bx.concat([1])), m=new Date().getMonth();
+    var h='<p class="kicker">Soortentrainer</p><h1>Tien minuten per dag. De app onthoudt wat je moet herhalen.</h1>';
+    h+='<div class="chips" id="trchips">'+GRP.map(function(g){return '<button type="button" data-g="'+g[0]+'" aria-pressed="'+(g[0]===trSet)+'">'+g[1]+'</button>';}).join('')+'</div>';
+    if(msg) h+='<div class="card"><p>'+msg+'</p></div>';
+    h+='<div class="card"><p><strong>'+r.due+'</strong> te herhalen vandaag \u00b7 <strong>'+r.nw+'</strong> nog nieuw</p>';
+    h+='<div class="tbx" role="img" aria-label="Aantal soorten per bakje">'+r.bx.map(function(v,i){return '<span'+(i===0?' class="nw"':'')+' style="height:'+Math.max(3,Math.round(v/mx*100))+'%"></span>';}).join('')+'</div>';
+    h+='<div class="tbx-l"><span>nieuw</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>';
+    h+='<div class="tbtns"><button type="button" class="tbtn pri" data-a="dag">Start de sessie van vandaag</button><button type="button" class="tbtn" data-a="seizoen">Seizoensronde: '+MAAND[m]+'</button><button type="button" class="tbtn" data-a="extra">Extra oefenen (telt niet mee)</button></div>';
+    h+='<details class="think"><summary>Hoe werken de bakjes?</summary><div class="in"><p>Elke soort zit in een van vijf bakjes. Weet je het juiste antwoord, dan schuift de soort een bakje op en komt ze later pas terug: na 1, 2, 4, 8 of 16 dagen. Fout, dan gaat ze terug naar bakje 1 en zie je haar morgen weer.</p><p>Per sessie krijg je wat vandaag te herhalen is, plus hoogstens vijf nieuwe soorten. Je voortgang blijft op dit toestel.</p></div></details>';
+    h+='<div class="tbtns"><button type="button" class="tbtn" data-a="home">Terug naar het overzicht</button></div>';
+    trv.innerHTML=h;
+  }
+  function start(mode){
+    var t=tday(), p=pool(), qs=[];
+    if(mode==='dag'){var due=shuf(p.filter(function(x){var c=T.c[x[0]]; return c&&c.d<=t;})).slice(0,15), nw=shuf(p.filter(function(x){return !T.c[x[0]];})).slice(0,5); qs=due.concat(nw).map(makeQ);
+      if(!qs.length){dash('Niets meer te herhalen in deze set vandaag. Kom morgen terug, of kies Extra oefenen.'); return;}}
+    else if(mode==='extra'){qs=shuf(p).slice(0,10).map(makeQ);}
+    else {var mo=new Date().getMonth()+1, vis=shuf(SP2.filter(function(x){return x[7].length<12&&x[7].indexOf(mo)>=0;})), not=SP2.filter(function(x){return x[7].indexOf(mo)<0;});
+      if(vis.length<1||not.length<3){dash('Geen seizoensvragen voor deze maand.'); return;}
+      qs=vis.slice(0,6).map(function(x){return {s:x, p:'Het is '+MAAND[mo-1]+'. Welke van deze vier kan je nu in de Burnotvallei tegenkomen?', ok:x[1], opts:shuf(shuf(not).slice(0,3).map(function(y){return y[1];}).concat([x[1]])), sz:1};});}
+    S={mode:mode, qs:qs, i:0, good:0}; showQ();
+  }
+  function showQ(){
+    var q=S.qs[S.i], h='<p class="kicker">'+(S.mode==='dag'?'Sessie van vandaag':S.mode==='extra'?'Extra oefenen':'Seizoensronde')+' \u00b7 vraag '+(S.i+1)+' van '+S.qs.length+'</p>';
+    h+='<p class="tq">'+q.p+'</p>'; if(q.x) h+='<div class="card"><p>'+q.x+'</p></div>';
+    h+='<div class="q"><div class="a">'+q.opts.map(function(o,i){return '<button type="button" data-o="'+i+'">'+o+'</button>';}).join('')+'</div></div><div id="trfb"></div>';
+    trv.innerHTML=h; window.scrollTo(0,0);
+  }
+  function answer(i){
+    var q=S.qs[S.i]; if(q.done) return; q.done=1; var ok=q.opts[i]===q.ok, sp=q.s;
+    [].forEach.call(trv.querySelectorAll('[data-o]'),function(b,n){b.disabled=true; if(q.opts[n]===q.ok) b.classList.add('ok'); else if(n===i) b.classList.add('no');});
+    if(ok) S.good++;
+    if(S.mode==='dag'){var c=T.c[sp[0]]||{b:0}; c.b=ok?Math.min(5,c.b+1):1; c.d=tday()+IV[c.b]; T.c[sp[0]]=c; tsave();}
+    var h='<div class="card"><p><strong>'+(ok?'Juist.':'Niet juist.')+'</strong> '+sp[1]+' \u00b7 <span class="fr">'+sp[2]+'</span> \u00b7 <i>'+sp[3]+'</i></p><p class="muted small">'+sp[4]+'</p><p>'+sp[6]+'</p>';
+    if(q.sz) h+='<p class="muted small">Zichtbaar ongeveer in: '+sp[7].map(function(mm){return MAAND[mm-1].slice(0,3);}).join(', ')+' (grove indicatie).</p>';
+    if(q.why) h+='<p><strong>Het verschil:</strong> '+q.why+'</p>';
+    if(sp[8]==='g') h+='<p class="warn">Giftig. Lezen, niet plukken.</p>';
+    h+='</div><div class="tbtns"><button type="button" class="tbtn pri" data-a="next">'+(S.i<S.qs.length-1?'Volgende':'Afronden')+'</button></div>';
+    $('trfb').innerHTML=h;
+  }
+  function finish(){
+    var t=tday(), tom=0; SP2.forEach(function(x){var c=T.c[x[0]]; if(c&&c.d<=t+1) tom++;});
+    var h='<p class="kicker">Klaar</p><h2>'+S.good+' op '+S.qs.length+'</h2><p class="lead">'+(S.good===S.qs.length?'Foutloos. De bakjes schuiven op.':S.good>=S.qs.length/2?'Goed bezig. Wat fout ging, zie je morgen terug.':'Dat is precies waarvoor herhalen bestaat.')+'</p>';
+    if(S.mode==='dag') h+='<p class="muted">Morgen te herhalen: '+tom+' soorten.</p>';
+    h+='<div class="tbtns"><button type="button" class="tbtn pri" data-a="dash">Terug naar de trainer</button><button type="button" class="tbtn" data-a="home">Naar het overzicht</button></div>';
+    S=null; trv.innerHTML=h; window.scrollTo(0,0);
+  }
+  trv.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.g){trSet=b.dataset.g; dash(); return;}
+    if(b.dataset.o!==undefined){answer(+b.dataset.o); return;}
+    var a=b.dataset.a;
+    if(a==='dag'||a==='extra'||a==='seizoen') start(a);
+    else if(a==='next'){ if(S.i<S.qs.length-1){S.i++; showQ();} else finish(); }
+    else if(a==='dash') dash();
+    else if(a==='home'){state.mod=null; render(true);}
+  });
+  window.trOpen=function(){ if(!S) dash(); };
 
   [].forEach.call(document.querySelectorAll('.chk input'),function(c){c.checked=!!state.chk[c.id]; c.addEventListener('change',function(){state.chk[c.id]=c.checked; save();});});
   render(false);
