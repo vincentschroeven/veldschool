@@ -162,6 +162,13 @@ nav.bar[hidden]{display:none}
 .tbx-l{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;font-family:var(--mono);font-size:10.5px;text-align:center;color:var(--muted)}
 .tq{font-family:var(--display);font-size:21px;line-height:1.3;font-weight:500;margin:0 0 12px}
 .warn{color:var(--bad);font-weight:600}
+.eco{display:grid;grid-template-columns:58px repeat(4,1fr);gap:3px;margin:8px 0 6px}
+.eco .h{font-family:var(--mono);font-size:10px;line-height:1.2;color:var(--muted);display:flex;align-items:flex-end;justify-content:center;text-align:center;padding-bottom:3px}
+.eco .r{font-family:var(--mono);font-size:10.5px;color:var(--muted);display:flex;align-items:center}
+.eco button{font:inherit;font-size:12px;min-height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer;padding:2px}
+.eco button[aria-pressed="true"]{border-color:var(--tape);box-shadow:inset 0 0 0 2px var(--tape)}
+.ecl{list-style:none;padding:0;margin:0 0 10px}
+.ecl li{margin-bottom:4px}
 .mod.train{border-color:var(--spruce);box-shadow:inset 4px 0 0 var(--spruce)}
 .out .bars{height:90px}
 .grad{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 6px}
@@ -199,6 +206,7 @@ nav.bar[hidden]{display:none}
       <button type="button" class="mod" data-open="m3c" data-time="15 min"><span class="m">Module 3C</span><span class="t">Hakhout in de Condroz</span><span class="p"></span></button>
       <button type="button" class="mod" data-open="m3d" data-time="15 min · voorjaar in zicht"><span class="m">Module 3D</span><span class="t">Oud bos en zijn planten</span><span class="p"></span></button>
       <button type="button" class="mod" data-open="m4" data-time="15 min · winterproof"><span class="m">Module 4</span><span class="t">Plantenkennis</span><span class="p"></span></button>
+      <button type="button" class="mod" data-open="ma1" data-time="15 min · op jullie perceel"><span class="m">Module A1 · De bosbouwer</span><span class="t">Station en boomsoort</span><span class="p"></span></button>
     </div>
     <p class="muted small">Je voortgang wordt op dit toestel bewaard.</p>
   </main>
@@ -1215,6 +1223,146 @@ nav.bar[hidden]{display:none}
   </section>
   </div>
 
+  <div class="module" id="ma1" data-label="Module A1">
+  <section class="step">
+    <p class="kicker">Module A1 · Station en boomsoort</p>
+    <h1>De juiste boom op de juiste plek. Of: waarom niemand in Rivière een palm plant.</h1>
+    <p class="lead">De eerste vraag van elke bosbouwer is niet welke boom hij mooi vindt, maar welke boom de plek wil. Deze module leert je die plek lezen zoals een Waalse bosbeheerder dat doet.</p>
+    <div class="card">
+      <p><strong>Wat je meeneemt</strong></p>
+      <ul>
+        <li>Water is de knop die je het moeilijkst terugdraait (module 1).</li>
+        <li>De Condroz wisselt zandsteenruggen en kalkdalen af (module 3).</li>
+        <li>Planten vertellen je hoe rijk en hoe nat de bodem is (module 4).</li>
+      </ul>
+    </div>
+    <p class="muted small">Het interactieve ecogram in deze module is vereenvoudigd en zelf ingeschat op basis van algemene boomecologie. Voor echte beslissingen gebruik je de officiële fiches op fichierecologique.be.</p>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 2 · Drie assen</p>
+    <h2>Elke plek heeft drie vragen: welk klimaat, hoe rijk, hoe nat</h2>
+    <details class="think">
+      <summary>Een es gedijt in het dal van de Burnot, maar sterft op de droge zuidhelling erboven. Wat is er veranderd?</summary>
+      <div class="in"><p>Niet de boom, wel de plek. Op een zuidhelling valt meer zon, verdampt meer water en is de bodem vaak dunner. Dezelfde boom krijgt daar een andere rol. Het officiële voorbeeld uit de Waalse bosbouw is precies dit: de es wordt uitgesloten op een zuidhelling in de Ardennen, omdat die te droog is.</p></div>
+    </details>
+    <p>In Wallonië werkt elke bosbeheerder met de <strong>Fichier écologique des essences</strong>: een gids die per boomsoort zegt waar ze thuishoort. Hij beoordeelt een plek op drie assen:</p>
+    <ul>
+      <li><strong>Klimaat:</strong> Wallonië is ingedeeld in tien bioklimatische zones. Jullie perceel valt in de zone Sambre-et-Meuse et Condroz.</li>
+      <li><strong>Voedselrijkdom</strong> (niveau trophique): van zuur en arm tot kalkrijk.</li>
+      <li><strong>Water</strong> (niveau hydrique): van droog tot moerassig, met een aparte categorie voor bodems die afwisselend nat en droog staan.</li>
+    </ul>
+    <p>Een plek met haar combinatie van die drie heet een <strong>station</strong>.</p>
+    <div class="card bridge">
+      <span class="tag">Brug · de briefing</span>
+      <p>Elke goede briefing beantwoordt drie vragen voor je over het idee praat: de markt, het budget en het kanaal. Een station is de briefing van de bodem. Wie plant voor hij ze gelezen heeft, maakt een campagne voor een doelgroep die niet bestaat.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 3 · De bodem lezen</p>
+    <h2>Een gat van een halve meter vertelt meer dan een seizoen kijken</h2>
+    <details class="think">
+      <summary>Je graaft een kuil en ziet op veertig centimeter roestbruine en grijze vlekken. Wat betekent dat?</summary>
+      <div class="in"><p>Dat het water daar een deel van het jaar blijft staan. IJzer roest als er lucht is en lost op als het nat staat. Wisselend nat geeft een gevlekt patroon. Een volledig grijsblauwe laag wijst op grond die bijna altijd onder water staat.</p></div>
+    </details>
+    <p>Wat een bosbouwer bekijkt bij een bodemboring of een kuil:</p>
+    <ul>
+      <li><strong>Diepte tot steen of rots:</strong> hoe minder grond, hoe minder water een boom kan opslaan.</li>
+      <li><strong>Vlekken:</strong> roest en grijs wijzen op wisselend natte grond.</li>
+      <li><strong>Kalk:</strong> een paar druppels azijn op een kluitje. Bruist het, dan zit er vrije kalk in. Professionals gebruiken verdund zoutzuur, dat reageert sterker.</li>
+      <li><strong>De planten erboven:</strong> brandnetel, pimpernel of pitrus zeggen al veel (module 4).</li>
+    </ul>
+    <div class="card plot">
+      <span class="tag">Op jullie perceel</span>
+      <p>Het geofysisch onderzoek vond rots vanaf een halve meter. Dat is ondiep: in een droge zomer is de waterbuffer snel op. Tegelijk houdt de verdichte toplaag van de paardenweide water vast (module 1). Jullie bodem is dus mogelijk beide: te nat in de winter, te droog in augustus. Precies daarvoor bestaat de categorie "afwisselend nat".</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 4 · Proef met een ecogram</p>
+    <h2>Kies een plek. Kijk welke bomen hem willen.</h2>
+    <p class="muted">Kies een combinatie van water en voedselrijkdom, en daarna de ligging. Vereenvoudigd en zelf ingeschat: een oefening, geen officieel advies.</p>
+    <div class="chips" id="ecasp">
+      <button type="button" data-a="-1" aria-pressed="false">Koele noordhelling</button>
+      <button type="button" data-a="0" aria-pressed="true">Vlak</button>
+      <button type="button" data-a="1" aria-pressed="false">Warme zuidhelling</button>
+    </div>
+    <div class="eco" id="ecogrid"></div>
+    <div class="card out" id="ecout" aria-live="polite"><p class="muted">Tik een vakje aan.</p></div>
+    <details class="think">
+      <summary>Waarom schuift een zuidhelling alles een rij naar droog?</summary>
+      <div class="in"><p>Meer zon betekent meer verdamping, dus minder water voor de boom op dezelfde bodem. Een noordhelling werkt omgekeerd. In de officiële fiches heet dat een compensatiefactor: een warme ligging kan een koude zone compenseren, en een koele ligging een droge bodem.</p></div>
+    </details>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 5 · Vier klassen</p>
+    <h2>Niet goed of slecht, maar hoofdrol, bijrol, figurant of niet gecast</h2>
+    <details class="think">
+      <summary>Een boom kan groeien op een plek, maar wordt er toch afgeraden. Hoe kan dat?</summary>
+      <div class="in"><p>Omdat de fiches kijken naar duurzaam goed hout en een gezond bos, niet naar overleven. Een boom die er net overleeft, raakt sneller ziek, groeit slecht en valt om bij de eerste droge zomer.</p></div>
+    </details>
+    <p>De officiële fiches delen elke combinatie van boom en station in vier klassen in:</p>
+    <ul>
+      <li><strong>Optimum:</strong> hier hoort hij thuis.</li>
+      <li><strong>Tolerantie:</strong> het kan, maar met een aangepaste bosbouw en meer risico.</li>
+      <li><strong>Ruime tolerantie:</strong> alleen als begeleidende soort, om ecologische of bosbouwkundige redenen, niet als hoofdboom.</li>
+      <li><strong>Uitsluiting:</strong> niet doen.</li>
+    </ul>
+    <div class="card bridge">
+      <span class="tag">Brug · de casting</span>
+      <p>Optimum is de hoofdrol. Tolerantie is een bijrol die je goed moet regisseren. Ruime tolerantie is de figurant die de scène geloofwaardig maakt. Uitsluiting is de acteur die je niet belt, hoe goed zijn showreel ook is.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 6 · Planten voor 2080</p>
+    <h2>Je kiest een boom voor het weer van de volgende eeuw</h2>
+    <details class="think">
+      <summary>Een eik die je nu plant, wordt misschien tweehonderd jaar. Voor welk klimaat kies je?</summary>
+      <div class="in"><p>Voor een klimaat dat je niet kent. Daarom zoeken bosbeheerders vandaag soorten die zowel het huidige als een warmer, droger klimaat aankunnen, en mengen ze. Een gemengd bos is spreiding van risico: als één soort het moeilijk krijgt, nemen de andere over.</p></div>
+    </details>
+    <p>Twee lessen uit de voorbije jaren:</p>
+    <ul>
+      <li><strong>Fijnspar</strong> werd massaal geplant waar hij eigenlijk niet thuishoorde. Droogte en schorskevers hebben dat hard afgestraft.</li>
+      <li><strong>Es</strong> past perfect op rijke, frisse grond, maar wordt overal getroffen door essentaksterfte, een schimmelziekte. Ook een soort in optimum kan dus wegvallen.</li>
+    </ul>
+    <p>Wallonië stimuleert die omschakeling met het programma <strong>Forêt résiliente</strong>, dat eigenaars begeleidt naar gemengde, veerkrachtigere bossen.</p>
+    <div class="card plot">
+      <span class="tag">Op jullie perceel</span>
+      <p>Ondiep, kalkrijk en mogelijk droog in de zomer: dat is de plek van warmteminnende soorten zoals winterlinde, veldesdoorn, elsbes en wintereik. Haagbeuk en hazelaar in de haag zitten er al goed. Voor de vochtigste hoek, als die er blijkt te zijn, kan zwarte els. Fijnspar sla je over.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 7 · Zes bomen voor de kalk</p>
+    <h2>Nieuwe namen voor de trainer</h2>
+    <p>Deze bomen staan vanaf nu ook in de Soortentrainer. Zeg eerst de Franse naam hardop, tik dan.</p>
+    <div class="spp" id="aspp"></div>
+    <p class="muted small">Ezelsbrug voor de twee eiken: wat de zomereik aan zijn eikel heeft (een lange steel), heeft de wintereik aan zijn blad.</p>
+  </section>
+
+  <section class="step">
+    <p class="kicker">Stap 8 · Vijf vragen</p>
+    <h2>Even nagaan wat is blijven hangen</h2>
+    <div id="aquiz"></div>
+    <p class="score" id="ascore"></p>
+    <h3>Veldopdracht</h3>
+    <div class="chk">
+      <label><input type="checkbox" id="a1"><span>Zoek jullie perceel op in Forestimator of op fichierecologique.be. Noteer de bioklimatische zone en het niveau van water en voedselrijkdom dat de kaart schat.</span></label>
+      <label><input type="checkbox" id="a2"><span>Graaf op twee plekken een kuil tot de steen: één op het hoogste punt, één in de natste hoek. Noteer diepte, kleur, vlekken en of een kluitje bruist met azijn.</span></label>
+      <label><input type="checkbox" id="a3"><span>Vergelijk wat de kaart zegt met wat je kuil zegt en wat de planten zeggen. Waar ze het oneens zijn, wint de kuil.</span></label>
+    </div>
+    <h3>De vraag die open blijft</h3>
+    <div class="card">
+      <p class="open-q">Plant je voor de bodem van vandaag of voor het weer van 2080?</p>
+      <p class="muted small">De boom weet het ook niet. Hij gaat gewoon staan.</p>
+    </div>
+    <footer><p class="muted small">Gebaseerd op de principes van de Fichier écologique des essences (fichierecologique.be) en Forestimator. Het ecogram in stap 4 is een vereenvoudigde, eigen inschatting en vervangt de officiële fiches niet.</p></footer>
+  </section>
+  </div>
+
   <div class="module" id="mp" data-label="Module P">
   <section class="step">
     <p class="kicker">Module P · Paddenstoelen als getuigen</p>
@@ -1669,6 +1817,55 @@ nav.bar[hidden]{display:none}
     ['Lange, spitse, sigaarvormige knoppen die van de twijg afstaan. Welke boom?',['Haagbeuk','Es','Beuk'],2,'Haagbeuk heeft kleinere knoppen tegen de twijg, es zwarte tegenoverstaande.']
   ],'De flora mag even dicht.','Nog eens door de sleutel. Ja, nee, ja.');
 
+  // module A1: ecogram
+  var ECR=['droog','normaal','fris','vochtig','nat'], ECC=['zuur, arm','matig','rijk','kalkrijk'];
+  var EC=[
+    ['Wintereik',['oooo','oooo','oooo','tttt','----']],
+    ['Zomereik',['bttt','tooo','tooo','tooo','bttt']],
+    ['Beuk',['bttt','oooo','tooo','-bbb','----']],
+    ['Haagbeuk',['-btt','btoo','booo','-too','--bb']],
+    ['Winterlinde',['btoo','tooo','tooo','-ttt','----']],
+    ['Veldesdoorn',['-boo','-too','-too','-btt','----']],
+    ['Elsbes',['-too','-too','-btt','--bb','----']],
+    ['Gewone esdoorn',['--bt','-too','booo','-ttt','----']],
+    ['Zoete kers',['-btt','btoo','btoo','-btt','----']],
+    ['Gewone es',['--bt','-bto','-too','-too','-btt'],'Getroffen door essentaksterfte: ook in optimum een risico.'],
+    ['Zwarte els',['----','--bb','bttt','tooo','oooo']],
+    ['Ruwe berk',['tttb','ootb','ootb','tttb','bbb-']],
+    ['Tamme kastanje',['ttb-','oot-','oot-','bb--','----']],
+    ['Fijnspar',['----','ttb-','ttt-','bbb-','----'],'In de Condroz klimatologisch kwetsbaar voor droogte en schorskever.']
+  ];
+  var ecAsp=0, ecSel=null;
+  (function(){var g=$('ecogrid'), h='<span></span>'+ECC.map(function(c){return '<span class="h">'+c+'</span>';}).join('');
+    ECR.forEach(function(r,ri){h+='<span class="r">'+r+'</span>'; ECC.forEach(function(c,ci){h+='<button type="button" data-r="'+ri+'" data-c="'+ci+'" aria-pressed="false" aria-label="'+r+', '+c+'">·</button>';});});
+    g.innerHTML=h;})();
+  function ecShow(){
+    if(!ecSel) return; var r=Math.max(0,Math.min(4,ecSel[0]-ecAsp)), c=ecSel[1], G={o:[],t:[],b:[],'-':[]}, notes=[];
+    EC.forEach(function(e){var k=e[1][r].charAt(c); G[k].push(e[0]); if(e[2]&&k!=='-') notes.push('<strong>'+e[0]+':</strong> '+e[2]);});
+    var lab={o:'Optimum',t:'Tolerantie',b:'Alleen als begeleiding','-':'Uitgesloten'};
+    var h='<p class="yr">'+ECR[ecSel[0]]+' · '+ECC[c]+(ecAsp?' · '+(ecAsp>0?'zuidhelling, werkt als '+ECR[r]:'noordhelling, werkt als '+ECR[r]):'')+'</p><ul class="ecl">';
+    ['o','t','b','-'].forEach(function(k){h+='<li><strong>'+lab[k]+':</strong> '+(G[k].length?G[k].join(', '):'geen')+'</li>';});
+    h+='</ul>'+(notes.length?'<p class="small">'+notes.join('<br>')+'</p>':'');
+    $('ecout').innerHTML=h;
+  }
+  $('ecogrid').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; [].forEach.call(this.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); ecSel=[+b.dataset.r,+b.dataset.c]; ecShow();});
+  $('ecasp').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; [].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); ecAsp=+b.dataset.a; ecShow();});
+  cards('aspp',[
+    ['Wintereik','ch\u00eane sessile','Eikels zonder steel, blad met een duidelijke steel. Brede amplitude: van zure tot kalkrijke en van droge tot frisse grond.'],
+    ['Winterlinde','tilleul \u00e0 petites feuilles','Hartvormig blad met roestbruine haarplukjes onderaan. Thuis op warme, kalkrijke hellingen, zoals het hellingbos 9180 rond Burnot.'],
+    ['Veldesdoorn','\u00e9rable champ\u00eatre','Klein handvormig blad met ronde lobben, twijgen vaak met kurklijsten. Houdt van warmte en kalk, en van hagen.'],
+    ['Elsbes','alisier torminal','Blad met spitse lobben dat op esdoorn lijkt, maar verspreid staat. Bruin gespikkelde vruchtjes. Warmteminnaar op kalk.'],
+    ['Zoete kers','merisier','Glanzend roodbruine schors met horizontale banden. Witte bloesem in april. Waardevol hout, begeleider in gemengd bos.'],
+    ['Zwarte els','aulne glutineux','Stomp, bijna rond blad. Kleine houten kegeltjes die de hele winter blijven hangen. De boom van beken en natte grond.']
+  ]);
+  quiz('aquiz','ascore',[
+    ['Op welke drie assen beoordeelt de Fichier \u00e9cologique een plek?',['Klimaat, voedselrijkdom en water','Hoogte, helling en licht','Grondprijs, toegang en bodemsoort'],0,'Samen bepalen ze het station.'],
+    ['Wat betekent "ruime tolerantie"?',['Dat de boom overal mag','Alleen als begeleidende soort, niet als hoofdboom','Dat de boom tijdelijk mag'],1,'De figurant: nuttig voor het geheel, niet de hoofdrol.'],
+    ['Roestbruine en grijze vlekken op veertig centimeter diepte wijzen op:',['Ijzerrijk gesteente','Grond die een deel van het jaar nat staat','Oude bemesting'],1,'Wisselend nat: ijzer roest en lost weer op.'],
+    ['Waarom kan een zuidhelling een soort uitsluiten die in het dal goed groeit?',['Er is minder licht','Meer zon en verdamping maken de plek droger','De bodem is er rijker'],1,'Een warme ligging schuift de plek naar droog.'],
+    ['Welke boom past het best op ondiepe, kalkrijke grond die in de zomer droog valt?',['Zwarte els','Fijnspar','Winterlinde'],2,'Zwarte els wil natte voeten, fijnspar droogte noch kalk.']
+  ],'De bodem knikt goedkeurend.','Nog eens graven. Letterlijk.');
+
   // soortentrainer
   function M(a,b){var r=[],m=a;for(var k=0;k<12;k++){r.push(m); if(m===b) break; m=m%12+1;} return r;}
   var A=M(1,12);
@@ -1687,6 +1884,11 @@ nav.bar[hidden]{display:none}
     ["meidoorn","Eenstijlige meidoorn","aub\u00e9pine \u00e0 un style","Crataegus monogyna","Rozenfamilie","boom","Diep ingesneden blad en doorns. Bloeit wit in mei, na het blad. Rode besjes met \u00e9\u00e9n pit.",A],
     ["vogelkers","Amerikaanse vogelkers","cerisier tardif","Prunus serotina","Rozenfamilie","boom","Glanzend, leerachtig blad. Zwarte bessen in hangende trossen. Uitheemse soort die de struiklaag dichtzet.",A],
     ["braam","Gewone braam","ronce","Rubus fruticosus","Rozenfamilie","boom","Stekelige, boogvormig overhangende ranken. Witte tot roze bloemen. Zwarte, samengestelde vruchten.",A],
+    ["wintereik","Wintereik","ch\u00eane sessile","Quercus petraea","Napfamilie","boom","Eikels zonder steel, blad met een duidelijke steel. Breed inzetbaar, van zure tot kalkrijke grond.",A],
+    ["veldesdoorn","Veldesdoorn","\u00e9rable champ\u00eatre","Acer campestre","Zeepboomfamilie","boom","Klein, handvormig blad met afgeronde lobben. Twijgen vaak met kurklijsten. Houdt van warme, kalkrijke grond.",A],
+    ["elsbes","Elsbes","alisier torminal","Sorbus torminalis","Rozenfamilie","boom","Blad met spitse lobben dat op esdoorn lijkt, maar verspreid staat. Bruin gespikkelde vruchtjes. Warmteminnaar op kalk.",A],
+    ["els","Zwarte els","aulne glutineux","Alnus glutinosa","Berkenfamilie","boom","Stomp, bijna rond blad. Kleine houten kegeltjes die de hele winter blijven hangen. Langs beken en op natte grond.",A],
+    ["kers","Zoete kers","merisier","Prunus avium","Rozenfamilie","boom","Glanzend roodbruine schors met horizontale banden. Witte bloesem in april. Waardevol hout.",A],
     ["spar","Fijnspar","\u00e9pic\u00e9a","Picea abies","Dennenfamilie","boom","Naaldboom met hangende kegels en stekelige, vierkante naalden rondom de twijg. Loopt niet opnieuw uit na afzagen.",A],
     ["brandnetel","Grote brandnetel","grande ortie","Urtica dioica","Brandnetelfamilie","kruid","Brandharen. Gezaagde, tegenoverstaande bladeren. Hangende groene bloeiaren. Wijst op veel stikstof.",M(3,10)],
     ["ridderzuring","Ridderzuring","rumex \u00e0 feuilles obtuses","Rumex obtusifolius","Duizendknoopfamilie","kruid","Zeer brede, platte bladeren tot een halve meter lang. Roestbruine vruchtpluimen in de zomer.",M(4,10)],
@@ -1744,6 +1946,7 @@ nav.bar[hidden]{display:none}
     ["parelamaniet","panter","Parelamaniet kleurt roze tot wijnrood waar hij beschadigd is en heeft een gegroefde ring. Panteramaniet verkleurt niet, heeft zuiver witte vlokjes en een gladde ring."],
     ["regenboog","knolamaniet","Russula\u2019s hebben geen ring en geen beurs aan de voet. De groene knolamaniet heeft beide. Graaf de voet altijd mee uit om te kijken."],
     ["fluweel","mosklokje","Fluweelpootje heeft een fluwelig donkere steel zonder ring en een kleverige oranje hoed. Het bundelmosklokje heeft een ringzone en een bruine, niet fluwelige steel. Beide groeien op hout in de winter."],
+    ["eik","wintereik","Zomereik: eikels aan een lange steel, blad bijna zonder steel. Wintereik: eikels zonder steel, blad met een duidelijke steel."],
     ["beuk","haagbeuk","Beuk heeft lange, spitse knoppen die afstaan en een gladde stam. Haagbeuk heeft kortere knoppen tegen de twijg en een gegroefde stam."],
     ["raaigras","kamgras","Raaigras heeft aartjes in twee rijen, plat tegen de stengel. Kamgras heeft een smalle aar met alle aartjes naar \u00e9\u00e9n kant."],
     ["gulden","slanke","Gulden sleutelbloem: dottergeel, klokvormig, met oranje vlekjes, in grasland. Slanke sleutelbloem: bleekgeel, wijd open, zonder vlekjes, in vochtig bos."]
