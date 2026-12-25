@@ -13,5 +13,6 @@ Installeerbare web-app (PWA) die offline werkt.
 - Module 3D: Oud bos en zijn planten
 - Module 4: Plantenkennis
 - Module A1: Station en boomsoort
+- Module A2: Pro Silva (met marteloscoop)
 
 Nieuwe module toegevoegd? Verhoog `VERSION` in `sw.js`, dan halen de telefoons de nieuwe versie op.
