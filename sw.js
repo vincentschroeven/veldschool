@@ -1,5 +1,5 @@
 // Verhoog dit nummer bij elke nieuwe module, dan halen de telefoons de nieuwe versie op.
-const VERSION = 'veldschool-v11';
+const VERSION = 'veldschool-v12';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -10,6 +10,8 @@ self.addEventListener('activate', e => {
 // Eerst het netwerk (zodat updates meteen binnenkomen), offline de bewaarde kopie.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // Foto's van Wikimedia niet bewaren: die halen we gewoon van het netwerk.
+  if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request).then(r => {
       const copy = r.clone();
