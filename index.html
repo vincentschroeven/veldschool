@@ -196,6 +196,8 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
 .spli span{font-family:var(--mono);font-size:12px;color:var(--spruce)}
 @media print{.spf{display:none}.spc{break-inside:avoid}}
 .spv{font-size:17px}
+.qf{margin:6px 0 12px}
+.fbt[hidden],.spf[hidden]{display:none}
 .mod.later{cursor:default;opacity:.55;border-style:dashed}
 .module,.home{display:none}
 .module.on,.home.on{display:block}
@@ -2494,9 +2496,10 @@ nav.bar[hidden]{display:none}
   function shuf(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var x=a[i]; a[i]=a[j]; a[j]=x;} return a;}
   function distr(sp,n,f){var out=[],seen={}; seen[f(sp)]=1; shuf(SP2.filter(function(x){return x[0]!==sp[0]&&x[5]===sp[5];})).forEach(function(x){var v=f(x); if(out.length<n&&!seen[v]){seen[v]=1; out.push(v);}}); return out;}
   function makeQ(sp){
-    var types=['k2n','n2k','taal']; if(sp[5]!=='zwam') types.push('fam'); if(dubOf[sp[0]]) types.push('dub','dub');
+    var types=['k2n','n2k','taal']; if(sp[5]!=='zwam') types.push('fam'); if(dubOf[sp[0]]) types.push('dub','dub'); types.push('foto','foto','foto');
     var ty=types[Math.floor(Math.random()*types.length)], q={s:sp};
-    if(ty==='k2n'){q.p='Welke soort is dit?'; q.x=sp[6]; q.ok=sp[1]; q.o=distr(sp,3,function(x){return x[1];});}
+    if(ty==='foto'){q.p='Welke soort zie je op de foto?'; q.foto=1; q.ok=sp[1]; q.o=distr(sp,3,function(x){return x[1];});}
+    else if(ty==='k2n'){q.p='Welke soort is dit?'; q.x=sp[6]; q.ok=sp[1]; q.o=distr(sp,3,function(x){return x[1];});}
     else if(ty==='n2k'){q.p='Wat hoort bij <b>'+sp[1]+'</b>?'; q.ok=sp[6]; q.o=distr(sp,3,function(x){return x[6];});}
     else if(ty==='taal'){var d=Math.floor(Math.random()*4);
       if(d===0){q.p='Hoe heet <b>'+sp[1]+'</b> in het Frans?'; q.ok=sp[2]; q.o=distr(sp,3,function(x){return x[2];});}
@@ -2533,13 +2536,14 @@ nav.bar[hidden]{display:none}
     [].forEach.call(root.querySelectorAll('.spf[data-lat]'),function(f){
       var lat=f.dataset.lat, ph=f.querySelector('.ph'), cap=f.querySelector('figcaption'); f.removeAttribute('data-lat');
       var fall='https://commons.wikimedia.org/w/index.php?search='+encodeURIComponent(lat);
+      function fb(){if(f.classList.contains('qf')){f.hidden=true; var n=f.nextElementSibling; if(f.dataset.fb&&n&&n.classList.contains('fbt')) n.hidden=false;}}
       getPhoto(lat).then(function(r){
-        var img=new Image(); img.alt=lat; img.decoding='async';
+        var img=new Image(); img.alt=f.dataset.alt||lat; img.decoding='async';
         img.onload=function(){ph.innerHTML=''; ph.appendChild(img); ph.classList.add('in');};
-        img.onerror=function(){ph.textContent='Foto niet beschikbaar.';};
+        img.onerror=function(){ph.textContent='Foto niet beschikbaar.'; fb();};
         img.src=r.src;
         cap.innerHTML='Foto: '+esc(r.a||'onbekende maker')+(r.l?' · '+esc(r.l):'')+' · <a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(r.f)+'" target="_blank" rel="noopener">bron</a>';
-      }).catch(function(){ph.innerHTML='Geen foto geladen (offline?). <a href="'+fall+'" target="_blank" rel="noopener">Zoek op Wikimedia Commons</a>'; cap.textContent='';});
+      }).catch(function(){fb(); ph.innerHTML='Geen foto geladen (offline?). <a href="'+fall+'" target="_blank" rel="noopener">Zoek op Wikimedia Commons</a>'; cap.textContent='';});
     });
   }
   var GLAB={boom:'Boom of struik',kruid:'Kruid',gras:'Gras of rus',zwam:'Zwam'};
@@ -2587,13 +2591,15 @@ nav.bar[hidden]{display:none}
     else {var mo=new Date().getMonth()+1, vis=shuf(SP2.filter(function(x){return x[7].length<12&&x[7].indexOf(mo)>=0;})), not=SP2.filter(function(x){return x[7].indexOf(mo)<0;});
       if(vis.length<1||not.length<3){dash('Geen seizoensvragen voor deze maand.'); return;}
       qs=vis.slice(0,6).map(function(x){return {s:x, p:'Het is '+MAAND[mo-1]+'. Welke van deze vier kan je nu in de Burnotvallei tegenkomen?', ok:x[1], opts:shuf(shuf(not).slice(0,3).map(function(y){return y[1];}).concat([x[1]])), sz:1};});}
-    S={mode:mode, qs:qs, i:0, good:0}; showQ();
+    S={mode:mode, qs:qs, i:0, good:0}; qs.forEach(function(q){if(!q.sz) getPhoto(q.s[3]).catch(function(){});}); showQ();
   }
   function showQ(){
     var q=S.qs[S.i], h='<p class="kicker">'+(S.mode==='dag'?'Sessie van vandaag':S.mode==='extra'?'Extra oefenen':'Seizoensronde')+' \u00b7 vraag '+(S.i+1)+' van '+S.qs.length+'</p>';
-    h+='<p class="tq">'+q.p+'</p>'; if(q.x) h+='<div class="card"><p>'+q.x+'</p></div>';
+    h+='<p class="tq">'+q.p+'</p>';
+    if(!q.sz) h+='<figure class="spf qf" data-lat="'+esc(q.s[3])+'" data-alt="Foto van de soort"'+(q.foto?' data-fb="1"':'')+'><div class="ph">Foto laden\u2026</div><figcaption></figcaption></figure>'+(q.foto?'<div class="card fbt" hidden><p>Geen foto beschikbaar. Herken de soort aan de beschrijving: '+q.s[6]+'</p></div>':'');
+    if(q.x) h+='<div class="card"><p>'+q.x+'</p></div>';
     h+='<div class="q"><div class="a">'+q.opts.map(function(o,i){return '<button type="button" data-o="'+i+'">'+o+'</button>';}).join('')+'</div></div><div id="trfb"></div>';
-    trv.innerHTML=h; window.scrollTo(0,0);
+    trv.innerHTML=h; fillPhotos(trv); window.scrollTo(0,0);
   }
   function answer(i){
     var q=S.qs[S.i]; if(q.done) return; q.done=1; var ok=q.opts[i]===q.ok, sp=q.s;
